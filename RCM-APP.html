@@ -303,6 +303,9 @@ textarea { overflow-y: hidden; resize: vertical; line-height: 1.45; }
 .tag-aviso.peca { color: var(--amber); background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.35); }
 .tag-aviso.dup { color: var(--red); background: rgba(248,113,113,.12); border: 1px solid rgba(248,113,113,.35); }
 .tree-item-tag.tree-item-peca { border-color: rgba(251,191,36,.5) !important; color: var(--amber) !important; cursor: help; }
+.tree-item-btn { background: none; border: none; padding: 0 2px; margin: 0; cursor: pointer; color: var(--text3); vertical-align: middle; line-height: 1; }
+.tree-item-btn:hover { color: var(--accent); }
+.tree-item-btn .ic { width: 11px; height: 11px; }
 .tree-item-tag.tree-item-dup { border-color: rgba(248,113,113,.6) !important; cursor: help; }
 .novidades { font-size: 13px; color: var(--text2); line-height: 1.55; }
 .novidades h4 { color: var(--teal); margin: 14px 0 4px; font-size: 13px; }
@@ -739,7 +742,7 @@ textarea { overflow-y: hidden; resize: vertical; line-height: 1.45; }
             <input id="conf-cp" type="number" min="1" max="100" step="1" style="width:90px;" onchange="confOnSimCfg()">
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;">
-            <label style="font-size:11px;color:var(--text3);">Eficácia de detecção CBM/Preditiva (%)</label>
+            <label style="font-size:11px;color:var(--text3);">Eficácia de detecção CBM (%)</label>
             <input id="conf-ef" type="number" min="0" max="95" step="5" style="width:90px;" onchange="confOnSimCfg()">
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;">
@@ -784,9 +787,9 @@ textarea { overflow-y: hidden; resize: vertical; line-height: 1.45; }
           <strong>Disponibilidade:</strong> MTBF / (MTBF + MTTR)<br>
           <strong>RBD:</strong> série R1×R2×…; paralelo 1 − (1−R1)(1−R2)…; k-de-n por enumeração<br>
           <strong>Preventiva por tempo:</strong> substituição por idade no T* que minimiza C(T) = (Cp·R(T) + Cf·F(T)) / ∫₀ᵀR(t)dt. Só existe ótimo se β &gt; 1. R simulado = R(T)^k · R(t − kT)<br>
-          <strong>CBM / Preditiva:</strong> fração q das falhas detectada antes da quebra (hipótese): R simulado = R(t)^(1−q); a falha detectada custa como preventiva<br>
+          <strong>CBM - Sob Condição:</strong> fração q das falhas detectada antes da quebra (hipótese): R simulado = R(t)^(1−q); a falha detectada custa como preventiva<br>
           <strong>Redesenho:</strong> η × (1 + ganho informado)<br>
-          <strong>Busca de falha / Corretiva / RTF:</strong> não alteram R do ativo<br>
+          <strong>Busca de falha / Rodar até falhar (RTF):</strong> não alteram R do ativo<br>
           <strong>Custo:</strong> Cf = custo médio das falhas do ativo (Histórico); Cp = % de Cf. Custo/ano = taxa de custo × 8760 h
         </div>
       </div>
@@ -918,7 +921,7 @@ window.addEventListener('load', function() {
 });
 // Texto dentro de string JS num atributo onclick: escapa para JS e depois para HTML
 function jsAttr(t) { return esc(String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
-var ICONES = {"dash": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "acoes": "<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>", "contexto": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "sistemas": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>", "rbd": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>", "fmea": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "dd": "<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>", "historico": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "confiab": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "spare": "<path d=\"m7.5 4.27 9 5.15\"/><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "conclusao": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "editar": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "excluir": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>", "mover": "<path d=\"m18 8 4 4-4 4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"M2 12h20\"/>", "historia": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "refazer": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "esq": "<path d=\"m15 18-6-6 6-6\"/>", "dir": "<path d=\"m9 18 6-6-6-6\"/>", "abrir": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>"};
+var ICONES = {"dash": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "acoes": "<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>", "contexto": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "sistemas": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>", "rbd": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>", "fmea": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "dd": "<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>", "historico": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "confiab": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "spare": "<path d=\"m7.5 4.27 9 5.15\"/><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "conclusao": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "editar": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "excluir": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>", "copiar": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "mover": "<path d=\"m18 8 4 4-4 4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"M2 12h20\"/>", "historia": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "refazer": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "esq": "<path d=\"m15 18-6-6 6-6\"/>", "dir": "<path d=\"m9 18 6-6-6-6\"/>", "abrir": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>"};
 function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] || '') + '</svg>'; }
 // ============================================================
 // IDENTIDADE DOS ATIVOS — registros apontam para o ativo por ID (ativo_id).
@@ -976,6 +979,41 @@ function migrarIds() {
     }
     if (a) L.ref = a.item;
   });
+}
+
+// Migração das diretrizes (dez/2026): Preditiva virou CBM; "Revisao / Inspecao" virou
+// "Inspeção e Reparo"; Corretiva saiu da lista. Na prática atual (FMEA) Corretiva = sem rotina;
+// como decisão do diagrama decisional, Corretiva = rodar até falhar (RTF). Roda ao abrir.
+var DIRETRIZ_RENOMEADA = { 'Preditiva': 'CBM - Sob Condicao', 'Revisao / Inspecao': 'Inspeção e Reparo' };
+function migrarDiretrizes() {
+  if (!S) return;
+  function ren(t, corretivaVira) {
+    if (t === 'Corretiva') return corretivaVira;
+    return DIRETRIZ_RENOMEADA.hasOwnProperty(t) ? DIRETRIZ_RENOMEADA[t] : t;
+  }
+  (S.fmea || []).forEach(function(f) {
+    if (!f) return;
+    if (Array.isArray(f.tarefa)) {
+      var nova = [];
+      f.tarefa.forEach(function(t) { t = ren(t, 'Sem rotina de manutenção'); if (nova.indexOf(t) < 0) nova.push(t); });
+      f.tarefa = nova;
+    } else if (typeof f.tarefa === 'string' && f.tarefa) f.tarefa = ren(f.tarefa, 'Sem rotina de manutenção');
+    if (typeof f.dd === 'string' && f.dd) f.dd = ren(f.dd, 'Quebra Otimizada (RTF)');
+  });
+  function lista(arr) {
+    var nova = [];
+    arr.forEach(function(t) { t = ren(t, 'Sem rotina de manutenção'); if (nova.indexOf(t) < 0) nova.push(t); });
+    return nova;
+  }
+  // Resultado do DD e as decisões anteriores guardadas nele (r.historico)
+  function regDD(r) {
+    if (!r || typeof r !== 'object') return;
+    if (typeof r.tipo === 'string') r.tipo = ren(r.tipo, 'Quebra Otimizada (RTF)');
+    if (r.tarefa === 'Corretiva') r.tarefa = 'Quebra Otimizada (RTF)';
+    if (Array.isArray(r.diretrizesAntes)) r.diretrizesAntes = lista(r.diretrizesAntes);
+    if (Array.isArray(r.historico)) r.historico.forEach(regDD);
+  }
+  (S.dd_results || []).forEach(regDD);
 }
 
 function acaoConcluida(a) { return /^conclu/i.test(String((a && a.status) || '').trim()); }
@@ -1218,7 +1256,7 @@ function bootApp() {
   
   document.getElementById('session-label').textContent = S.meta.nome || 'Nenhuma sessão ativa';
   
-  [loadContexto,atualizarNivel0Display, migrarIds, renderSistemas, carregarContexto, renderFmea, renderHistorico, renderAcoes, renderSpare, renderDD, renderRbd, renderDash, renderConfiab, updateProgress, aplicarTrava, renderConclusao].forEach(fn => {
+  [loadContexto,atualizarNivel0Display, migrarIds, migrarDiretrizes, renderSistemas, carregarContexto, renderFmea, renderHistorico, renderAcoes, renderSpare, renderDD, renderRbd, renderDash, renderConfiab, updateProgress, aplicarTrava, renderConclusao].forEach(fn => {
     try { fn(); } catch(e) { console.error('[boot]', fn.name, e); }
   });
 }
@@ -2236,7 +2274,7 @@ function renderAvisosEstrutura(an) {
 // ============================================================
 // NOVIDADES — aparece uma vez por versão ao abrir o app
 // ============================================================
-var NOVIDADES_VERSAO = '2026-11-13c';
+var NOVIDADES_VERSAO = '2026-12-17';
 function abrirNovidades() {
   var ov = document.getElementById('novidades-overlay');
   if (!ov) {
@@ -2247,6 +2285,11 @@ function abrirNovidades() {
       '<div class="modal-title">Novidades desta atualização</div>' +
       '<div class="novidades">' +
       '<p style="color:var(--green)">Seus arquivos .json continuam abrindo normalmente — nada precisa ser feito.</p>' +
+      '<h4>Atualização de 17/12</h4><ul>' +
+      '<li><b>Diretrizes:</b> Preditiva foi unificada em <b>CBM - Sob Condição</b>. "Revisão / Inspeção" passou a se chamar <b>Inspeção e Reparo</b>. Corretiva saiu da lista: no FMEA virou <b>Sem rotina de manutenção</b> e, no Diagrama Decisional, a decisão de manutenção à quebra virou <b>Quebra Otimizada (RTF)</b>. Arquivos antigos são convertidos ao abrir, e o cálculo de confiabilidade não muda.</li>' +
+      '<li><b>Editar componentes</b> direto na árvore da Estrutura de Ativos, com o campo de funções secundárias. Mudar o sistema ou subsistema de um componente atualiza também o FMEA, o histórico e o spare dele.</li>' +
+      '<li><b>Copiar</b> componente, subsistema e sistema (na árvore e na tabela) e modo de falha (no FMEA). O app pergunta se copia junto os modos de falha e as decisões do Diagrama Decisional. Histórico de falhas e spare parts não são copiados.</li>' +
+      '<li>Salvar um modo de falha não apaga mais as tarefas que vieram do Diagrama Decisional.</li></ul>' +
       '<h4>Ativos com identidade própria</h4><ul>' +
       '<li>FMEA, histórico, spare, Diagrama Decisional e RBD agora se ligam ao ativo por um <b>código interno</b>, não pelo nome. Dois ativos com o mesmo nome em subsistemas diferentes não misturam mais os dados.</li>' +
       '<li>Renomear um ativo atualiza tudo o que é dele; apagar um ativo leva só os registros dele.</li>' +
@@ -2774,6 +2817,7 @@ function renderSistemas() {
       '<td>' +
       '<button class="btn btn-sm" onclick="openEditItemModal(' + i + ')" title="Editar">' + ic('editar') + '</button> ' +
       '<button class="btn btn-sm" onclick="moverAtivo(' + i + ')" title="Mover">' + ic('mover') + '</button> ' +
+      '<button class="btn btn-sm" onclick="copiarAtivo(' + i + ')" title="Copiar">' + ic('copiar') + '</button> ' +
       '<button class="btn btn-sm btn-danger" onclick="delAtivo(' + i + ')" title="Apagar">' + ic('excluir') + '</button>' +
       '</td></tr>';
   });
@@ -2899,7 +2943,7 @@ function renderTreeView() {
   S.sistemas.forEach(function(s) {
     if (!tree[s.sistema]) tree[s.sistema] = { codSis: s.codSis, subs: {} };
     if (!tree[s.sistema].subs[s.sub]) tree[s.sistema].subs[s.sub] = { codSub: s.codSub, items: [] };
-    tree[s.sistema].subs[s.sub].items.push(s.item);
+    tree[s.sistema].subs[s.sub].items.push({ nome: s.item, idx: S.sistemas.indexOf(s) });
   });
 
   (S._sistemas_ref || []).forEach(function(r) {
@@ -2924,6 +2968,7 @@ function renderTreeView() {
     html += '<span><code>' + esc(sys.codSis) + '</code> ' + esc(nomeSis) + '</span>';
     html += '<span>';
     html += '<button class="btn btn-sm" onclick="editSistema(\'' + sisEsc + '\')" title="Editar" style="font-size:10px;padding:2px 5px;">' + ic('editar') + '</button> ';
+    html += '<button class="btn btn-sm" onclick="copiarSistema(\'' + sisEsc + '\')" title="Copiar sistema" style="font-size:10px;padding:2px 5px;">' + ic('copiar') + '</button> ';
     html += '<button class="btn btn-sm btn-danger" onclick="delSistema(\'' + sisEsc + '\')" title="Apagar" style="font-size:10px;padding:2px 5px;">' + ic('excluir') + '</button>';
     html += '</span></div>';
     html += '<div class="tree-subs">';
@@ -2936,17 +2981,21 @@ function renderTreeView() {
         html += '<div class="tree-sub-card">';
         html += '<div class="tree-sub-title" style="display:flex;align-items:center;justify-content:space-between;">';
         html += '<span><code>' + esc(sub.codSub) + '</code> ' + esc(nomeSub) + '</span>';
-        html += '<span>';
+        html += '<span style="white-space:nowrap;flex-shrink:0;margin-left:6px">';
         html += '<button class="btn btn-sm" onclick="editSubsistema(\'' + sisEsc + '\',\'' + subEsc + '\')" title="Editar" style="font-size:10px;padding:2px 5px;">' + ic('editar') + '</button> ';
+        html += '<button class="btn btn-sm" onclick="copiarSubsistema(\'' + sisEsc + '\',\'' + subEsc + '\')" title="Copiar subsistema" style="font-size:10px;padding:2px 5px;">' + ic('copiar') + '</button> ';
         html += '<button class="btn btn-sm btn-danger" onclick="delSubsistema(\'' + sisEsc + '\',\'' + subEsc + '\')" title="Apagar" style="font-size:10px;padding:2px 5px;">' + ic('excluir') + '</button>';
         html += '</span></div>';
         html += '<div>';
         if (sub.items.length) {
-          sub.items.forEach(function(it) {
+          sub.items.forEach(function(o) {
+            var it = o.nome;
             var pk = pecaProvavel(it);
             var dp = S.sistemas.filter(function(x) { return normTxt(x.item).trim() === normTxt(it).trim(); }).length > 1;
             var tt = [pk ? MSG_PECA : '', dp ? MSG_DUP : ''].filter(Boolean).join('\n\n');
-            html += '<span class="tree-item-tag' + (pk ? ' tree-item-peca' : '') + (dp ? ' tree-item-dup' : '') + '"' + (tt ? ' title="' + escA(tt) + '"' : '') + '>' + esc(it) + '</span>';
+            html += '<span class="tree-item-tag' + (pk ? ' tree-item-peca' : '') + (dp ? ' tree-item-dup' : '') + '"' + (tt ? ' title="' + escA(tt) + '"' : '') + '>' + esc(it) +
+              ' <button class="tree-item-btn" onclick="openEditItemModal(' + o.idx + ')" title="Editar componente">' + ic('editar') + '</button>' +
+              '<button class="tree-item-btn" onclick="copiarAtivo(' + o.idx + ')" title="Copiar componente">' + ic('copiar') + '</button></span>';
           });
         } else {
           html += '<span style="font-size:11px;color:var(--text3)">Sem ativos</span>';
@@ -2971,6 +3020,7 @@ function openEditItemModal(idx) {
     '<div class="form-group"><label>Ativo</label><input id="ed-item" value="' + esc(s.item) + '"></div>' +
     '<div class="form-group"><label>TAG / código SAP</label><input id="ed-tag" value="' + esc(s.tag || '') + '"></div>' +
     '<div class="form-group"><label>Funcao</label><textarea id="ed-funcao" rows="1" class="autogrow">' + esc(s.funcao) + '</textarea></div>' +
+    '<div class="form-group" style="grid-column:1/-1"><label>Funcoes Secundarias (opcional)</label><textarea id="ed-funcao2" rows="1" class="autogrow">' + esc(s.funcao2 || '') + '</textarea></div>' +
     '</div>' +
     '<div class="modal-btns">' +
     '<button class="btn" onclick="closeModal(\'modal-item\')">Cancelar</button>' +
@@ -3000,10 +3050,17 @@ function saveEditItem(idx) {
   var tagEl = document.getElementById('ed-tag');
   if (tagEl) { var tg = tagEl.value.trim(); if (tg) S.sistemas[idx].tag = tg; else delete S.sistemas[idx].tag; }
 
+  var f2El = document.getElementById('ed-funcao2');
+  if (f2El) S.sistemas[idx].funcao2 = f2El.value.trim();
+
   S.sistemas[idx].sistema = newSis;
   S.sistemas[idx].sub = newSub;
   S.sistemas[idx].item = newItem;
   S.sistemas[idx].funcao = newFunc;
+  // Registros do ativo acompanham a mudança de sistema/subsistema
+  [S.fmea, S.historico, S.spare].forEach(function(lst) {
+    (lst || []).forEach(function(r) { if (r && r.ativo_id === aid) { r.sistema = newSis; r.sub = newSub; } });
+  });
 
   recalcularCodigos();
   closeModal('modal-item');
@@ -3013,14 +3070,153 @@ function saveEditItem(idx) {
 
 
 // ============================================================
+// COPIAR — componente, subsistema, sistema e modo de falha
+// Copia a estrutura e, se o usuário quiser, os modos de falha (FMEA) com o resultado
+// do diagrama decisional. Histórico de falhas e spare parts NÃO são copiados: são
+// dados reais do ativo original (copiar duplicaria falhas e estoque).
+// ============================================================
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function nomeCopia(base, usados) {
+  var n = base + ' (cópia)', k = 2;
+  while (usados.indexOf(n) >= 0) n = base + ' (cópia ' + (k++) + ')';
+  return n;
+}
+function proxCodSis() {
+  var max = 0;
+  S.sistemas.concat(S._sistemas_ref || [], S._sub_ref || []).forEach(function(r) {
+    var n = parseInt(String((r && r.codSis) || '').replace('SIS-', ''), 10);
+    if (n > max) max = n;
+  });
+  return 'SIS-' + String(max + 1).padStart(3, '0');
+}
+function proxCodSub(codSis) {
+  var max = 0;
+  S.sistemas.concat(S._sub_ref || []).forEach(function(r) {
+    if (!r || r.codSis !== codSis || !r.codSub) return;
+    var n = parseInt(String(r.codSub).split('.').pop(), 10);
+    if (n > max) max = n;
+  });
+  return codSis + '.' + String(max + 1).padStart(2, '0');
+}
+// Copia os modos de falha (e resultados do DD) do ativo de origem para o ativo novo
+function copiarFmeaDoAtivo(idOrigem, novo) {
+  var n = 0;
+  (S.fmea || []).filter(function(f) { return f && doAtivo(f, idOrigem); }).forEach(function(f) {
+    var nf = clone(f);
+    nf.id = uid(); nf.ativo_id = novo.id; nf.item = novo.item;
+    nf.sistema = novo.sistema; nf.sub = novo.sub;
+    if ('codSis' in nf) nf.codSis = novo.codSis;
+    if ('codSub' in nf) nf.codSub = novo.codSub;
+    S.fmea.push(nf); n++;
+    (S.dd_results || []).filter(function(r) { return r && r.fmea_id === f.id; }).forEach(function(r) {
+      var nr = clone(r); nr.fmea_id = nf.id; nr.ativo_id = novo.id; nr.item = novo.item;
+      S.dd_results.push(nr);
+    });
+  });
+  return n;
+}
+function temFmea(ids) { return (S.fmea || []).some(function(f) { return f && ids.some(function(id) { return doAtivo(f, id); }); }); }
+function perguntaLevarFmea(ids) {
+  return temFmea(ids) && confirm('Copiar também os modos de falha (FMEA) e as decisões do Diagrama Decisional?\n\nOK = copiar junto\nCancelar = copiar só a estrutura\n\n(Histórico de falhas e spare parts não são copiados.)');
+}
+function aposCopiar() {
+  renderSistemas(); renderFmea();
+  try { renderDD(); } catch (e) {}
+  autoSave();
+}
+
+function copiarAtivo(idx) {
+  if (bloqueado()) return;
+  var a = S.sistemas[idx];
+  if (!a) return;
+  var levar = perguntaLevarFmea([a.id]);
+  var novo = clone(a);
+  novo.id = uid();
+  novo.item = nomeCopia(a.item, S.sistemas.map(function(s) { return s.item; }));
+  S.sistemas.splice(idx + 1, 0, novo); // logo abaixo do original, mesmo subsistema
+  if (levar) copiarFmeaDoAtivo(a.id, novo);
+  aposCopiar();
+  openEditItemModal(idx + 1); // já abre para renomear
+}
+
+function copiarSubsistema(nomeSis, nomeSub) {
+  if (bloqueado()) return;
+  var ativos = S.sistemas.filter(function(s) { return s.sistema === nomeSis && s.sub === nomeSub; });
+  var ref = ativos[0] || (S._sub_ref || []).filter(function(r) { return r.sistema === nomeSis && r.sub === nomeSub; })[0];
+  if (!ref) return;
+  var subsDoSis = S.sistemas.concat(S._sub_ref || []).filter(function(r) { return r && r.sistema === nomeSis; }).map(function(r) { return r.sub; });
+  var novoSub = prompt('Nome do subsistema copiado:', nomeCopia(nomeSub, subsDoSis));
+  if (!novoSub || !novoSub.trim()) return;
+  novoSub = novoSub.trim();
+  if (subsDoSis.indexOf(novoSub) >= 0) { alert('Já existe um subsistema "' + novoSub + '" neste sistema.'); return; }
+  var levar = perguntaLevarFmea(ativos.map(function(a) { return a.id; }));
+  var codSub = proxCodSub(ref.codSis);
+  if (!S._sub_ref) S._sub_ref = [];
+  S._sub_ref.push({ codSis: ref.codSis, codSub: codSub, sistema: nomeSis, sub: novoSub });
+  ativos.forEach(function(a) {
+    var novo = clone(a);
+    novo.id = uid(); novo.sub = novoSub; novo.codSub = codSub;
+    S.sistemas.push(novo);
+    if (levar) copiarFmeaDoAtivo(a.id, novo);
+  });
+  aposCopiar();
+}
+
+function copiarSistema(nomeSis) {
+  if (bloqueado()) return;
+  var ativos = S.sistemas.filter(function(s) { return s.sistema === nomeSis; });
+  var subsRef = (S._sub_ref || []).filter(function(r) { return r.sistema === nomeSis; });
+  var ref = ativos[0] || subsRef[0] || (S._sistemas_ref || []).filter(function(r) { return r.sistema === nomeSis; })[0];
+  if (!ref) return;
+  var nomes = S.sistemas.concat(S._sistemas_ref || [], S._sub_ref || []).map(function(r) { return r && r.sistema; });
+  var novoSis = prompt('Nome do sistema copiado:', nomeCopia(nomeSis, nomes));
+  if (!novoSis || !novoSis.trim()) return;
+  novoSis = novoSis.trim();
+  if (nomes.indexOf(novoSis) >= 0) { alert('Já existe um sistema "' + novoSis + '".'); return; }
+  var levar = perguntaLevarFmea(ativos.map(function(a) { return a.id; }));
+  var codSis = proxCodSis();
+  if (!S._sistemas_ref) S._sistemas_ref = [];
+  if (!S._sub_ref) S._sub_ref = [];
+  S._sistemas_ref.push({ codSis: codSis, sistema: novoSis });
+  // Subsistemas na mesma ordem do original, numerados de novo
+  var ordemSubs = [];
+  ativos.concat(subsRef).forEach(function(r) { if (ordemSubs.indexOf(r.sub) < 0) ordemSubs.push(r.sub); });
+  var mapaSub = {};
+  ordemSubs.forEach(function(sub, i) {
+    mapaSub[sub] = codSis + '.' + String(i + 1).padStart(2, '0');
+    S._sub_ref.push({ codSis: codSis, codSub: mapaSub[sub], sistema: novoSis, sub: sub });
+  });
+  ativos.forEach(function(a) {
+    var novo = clone(a);
+    novo.id = uid(); novo.sistema = novoSis; novo.codSis = codSis; novo.codSub = mapaSub[a.sub];
+    S.sistemas.push(novo);
+    if (levar) copiarFmeaDoAtivo(a.id, novo);
+  });
+  aposCopiar();
+}
+
+function copiarFmea(idx) {
+  if (bloqueado()) return;
+  var f = S.fmea[idx];
+  if (!f) return;
+  var nf = clone(f);
+  nf.id = uid();
+  S.fmea.splice(idx + 1, 0, nf);
+  (S.dd_results || []).filter(function(r) { return r && r.fmea_id === f.id; }).forEach(function(r) {
+    var nr = clone(r); nr.fmea_id = nf.id; S.dd_results.push(nr);
+  });
+  aposCopiar();
+  openFmeaModal(idx + 1); // abre para trocar o ativo ou ajustar o modo
+}
+
+
+// ============================================================
 // FMEA — REFATORADO COM AUTO-FILL E NOVAS DIRETRIZES
 // ============================================================
 var STRATS = [
   'CBM - Sob Condicao',
-  'Revisao / Inspecao',
+  'Inspeção e Reparo',
   'TBM - Por Tempo',
-  'Corretiva',
-  'Preditiva',
   'Busca de Falha (FF)',
   'Quebra Otimizada (RTF)',
   'Redesenho / Modificacao',
@@ -3233,6 +3429,14 @@ function saveFmea(idx) {
     var cb = document.getElementById('f-tar-' + i);
     if (cb && cb.checked) tarefasSelecionadas.push(t);
   });
+  // Tarefas vindas do Diagrama Decisional (ex.: "Tarefa sob condicao") não aparecem nos
+  // checkboxes; mantém as que já estavam gravadas para não perdê-las ao salvar.
+  if (idx !== undefined) {
+    var antigas = S.fmea[idx].tarefa;
+    (Array.isArray(antigas) ? antigas : (antigas ? [antigas] : [])).forEach(function(t) {
+      if (STRATS.indexOf(t) < 0 && tarefasSelecionadas.indexOf(t) < 0) tarefasSelecionadas.push(t);
+    });
+  }
 
   var obj = {
     id:      idx !== undefined ? S.fmea[idx].id : uid(),
@@ -3256,6 +3460,8 @@ function saveFmea(idx) {
   };
 
   if (idx !== undefined) S.fmea[idx] = obj; else S.fmea.push(obj);
+  // Resultado do DD acompanha o ativo do modo de falha (ex.: depois de copiar e trocar o ativo)
+  (S.dd_results || []).forEach(function(r) { if (r && r.fmea_id === obj.id) { r.ativo_id = obj.ativo_id; r.item = obj.item; } });
   closeModal('modal-item');
   renderFmea();
   populateDDSelect();
@@ -3291,7 +3497,7 @@ function renderFmea() {
         (f.dd || (S.dd_results || []).some(function(r) { return r && r.fmea_id === f.id; })
           ? '<br><button class="btn btn-sm dd-hist-btn" onclick="abrirHistoricoDD(' + i + ')" title="Ver como essa estratégia foi decidida">DD: ' + esc(f.dd || 'ver') + '</button>' : '') + '</td>' +
       '<td style="font-size:11px;color:var(--accent)">' + (Array.isArray(f.tarefa) ? f.tarefa.map(function(t){ return '<span style="display:inline-block;background:rgba(124,106,255,0.12);border:1px solid rgba(124,106,255,0.25);border-radius:4px;padding:1px 6px;margin:1px;font-size:.85em' + (t==='Sem diretriz aplicável'?';color:#f87171;border-color:rgba(248,113,113,0.3);background:rgba(248,113,113,0.08)':'') + '">' + esc(t) + '</span>'; }).join('') : esc(f.tarefa || '')) + '</td>' +
-      '<td><button class="btn btn-sm" onclick="openFmeaModal(' + i + ')" title="Editar">' + ic('editar') + '</button> <button class="btn btn-sm btn-danger" onclick="delFmea(' + i + ')" title="Apagar">' + ic('excluir') + '</button></td>' +
+      '<td><button class="btn btn-sm" onclick="openFmeaModal(' + i + ')" title="Editar">' + ic('editar') + '</button> <button class="btn btn-sm" onclick="copiarFmea(' + i + ')" title="Copiar">' + ic('copiar') + '</button> <button class="btn btn-sm btn-danger" onclick="delFmea(' + i + ')" title="Apagar">' + ic('excluir') + '</button></td>' +
       '</tr>';
   });
 
@@ -3407,11 +3613,11 @@ var DD_TREE = {
 
   // Terminais H
   DONE_H_CONDICAO: { terminal: true, tarefa: 'Tarefa sob condicao', tipo: 'CBM - Sob Condicao', origem: 'Adotadas', text: 'Tarefa sob condicao — Falha Oculta' },
-  DONE_H_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Revisao / Inspecao', origem: 'Adotadas', text: 'Tarefa de revisao — Falha Oculta' },
+  DONE_H_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Inspeção e Reparo', origem: 'Adotadas', text: 'Tarefa de revisao — Falha Oculta' },
   DONE_H_SUBSTITUICAO: { terminal: true, tarefa: 'Tarefa de substituicao', tipo: 'TBM - Por Tempo', origem: 'Adotadas', text: 'Tarefa de substituicao — Falha Oculta' },
   DONE_H_DETECCAO: { terminal: true, tarefa: 'Busca de Falha (FF)', tipo: 'Busca de Falha (FF)', origem: 'Adotadas', text: 'Tarefa de deteccao — Falha Oculta' },
   DONE_H_REPROJETO: { terminal: true, tarefa: 'Redesenho / Modificacao', tipo: 'Redesenho / Modificacao', origem: 'Migradas', text: 'Reprojeto obrigatorio — Falha Oculta + Seguranca' },
-  DONE_H_QUEBRA: { terminal: true, tarefa: 'Corretiva', tipo: 'Corretiva', origem: 'Migradas', text: 'Manutencao a quebra — Falha Oculta sem risco' },
+  DONE_H_QUEBRA: { terminal: true, tarefa: 'Quebra Otimizada (RTF)', tipo: 'Quebra Otimizada (RTF)', origem: 'Migradas', text: 'Manutencao a quebra — Falha Oculta sem risco' },
 
   // ===== TRILHA S — CONSEQUÊNCIAS DE SEGURANÇA =====
   S1: {
@@ -3462,7 +3668,7 @@ var DD_TREE = {
 
   // Terminais S
   DONE_S_CONDICAO: { terminal: true, tarefa: 'Tarefa sob condicao', tipo: 'CBM - Sob Condicao', origem: 'Adotadas', text: 'Tarefa sob condicao — Seguranca' },
-  DONE_S_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Revisao / Inspecao', origem: 'Adotadas', text: 'Tarefa de revisao — Seguranca' },
+  DONE_S_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Inspeção e Reparo', origem: 'Adotadas', text: 'Tarefa de revisao — Seguranca' },
   DONE_S_SUBSTITUICAO: { terminal: true, tarefa: 'Tarefa de substituicao', tipo: 'TBM - Por Tempo', origem: 'Adotadas', text: 'Tarefa de substituicao — Seguranca' },
   DONE_S_COMBINACAO: { terminal: true, tarefa: 'Combinacao de tarefas', tipo: 'Combinacao', origem: 'Adotadas', text: 'Combinacao de tarefas — Seguranca' },
   DONE_S_REPROJETO: { terminal: true, tarefa: 'Redesenho / Modificacao', tipo: 'Redesenho / Modificacao', origem: 'Migradas', text: 'Reprojeto obrigatorio — Seguranca' },
@@ -3510,9 +3716,9 @@ var DD_TREE = {
 
   // Terminais O
   DONE_O_CONDICAO: { terminal: true, tarefa: 'Tarefa sob condicao', tipo: 'CBM - Sob Condicao', origem: 'Adotadas', text: 'Tarefa sob condicao — Operacional' },
-  DONE_O_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Revisao / Inspecao', origem: 'Adotadas', text: 'Tarefa de revisao — Operacional' },
+  DONE_O_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Inspeção e Reparo', origem: 'Adotadas', text: 'Tarefa de revisao — Operacional' },
   DONE_O_SUBSTITUICAO: { terminal: true, tarefa: 'Tarefa de substituicao', tipo: 'TBM - Por Tempo', origem: 'Adotadas', text: 'Tarefa de substituicao — Operacional' },
-  DONE_O_QUEBRA: { terminal: true, tarefa: 'Corretiva', tipo: 'Corretiva', origem: 'Migradas', text: 'Manutencao a quebra — Operacional' },
+  DONE_O_QUEBRA: { terminal: true, tarefa: 'Quebra Otimizada (RTF)', tipo: 'Quebra Otimizada (RTF)', origem: 'Migradas', text: 'Manutencao a quebra — Operacional' },
   DONE_O_CUSTO_REPROJETO: { terminal: true, tarefa: 'Redesenho / Modificacao', tipo: 'Redesenho / Modificacao', origem: 'Migradas', text: 'Custo x Beneficio Reprojeto — Operacional' },
 
   // ===== TRILHA N — CONSEQUÊNCIAS NÃO-OPERACIONAIS =====
@@ -3558,9 +3764,9 @@ var DD_TREE = {
 
   // Terminais N
   DONE_N_CONDICAO: { terminal: true, tarefa: 'Tarefa sob condicao', tipo: 'CBM - Sob Condicao', origem: 'Adotadas', text: 'Tarefa sob condicao — Nao-Operacional' },
-  DONE_N_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Revisao / Inspecao', origem: 'Adotadas', text: 'Tarefa de revisao — Nao-Operacional' },
+  DONE_N_REVISAO: { terminal: true, tarefa: 'Tarefa de revisao', tipo: 'Inspeção e Reparo', origem: 'Adotadas', text: 'Tarefa de revisao — Nao-Operacional' },
   DONE_N_SUBSTITUICAO: { terminal: true, tarefa: 'Tarefa de substituicao', tipo: 'TBM - Por Tempo', origem: 'Adotadas', text: 'Tarefa de substituicao — Nao-Operacional' },
-  DONE_N_QUEBRA: { terminal: true, tarefa: 'Corretiva', tipo: 'Corretiva', origem: 'Migradas', text: 'Manutencao a quebra — Nao-Operacional' },
+  DONE_N_QUEBRA: { terminal: true, tarefa: 'Quebra Otimizada (RTF)', tipo: 'Quebra Otimizada (RTF)', origem: 'Migradas', text: 'Manutencao a quebra — Nao-Operacional' },
   DONE_N_CUSTO_REPROJETO: { terminal: true, tarefa: 'Redesenho / Modificacao', tipo: 'Redesenho / Modificacao', origem: 'Migradas', text: 'Custo x Beneficio Reprojeto — Nao-Operacional' }
 };
 
@@ -4678,7 +4884,7 @@ function toggleCalculos() {
 //  - Busca de falha / corretiva / RTF: não alteram R do ativo.
 // R simulado = probabilidade de não ocorrer quebra NÃO planejada.
 // ============================================================
-var ESTRAT_TEMPO = ['TBM - Por Tempo', 'Revisao / Inspecao', 'Combinacao'];
+var ESTRAT_TEMPO = ['TBM - Por Tempo', 'Inspeção e Reparo', 'Revisao / Inspecao', 'Combinacao'];
 var ESTRAT_DETEC = ['CBM - Sob Condicao', 'Preditiva', 'Combinacao'];
 var ESTRAT_REDES = ['Redesenho / Modificacao'];
 
