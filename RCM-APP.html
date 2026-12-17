@@ -329,6 +329,55 @@ textarea { overflow-y: hidden; resize: vertical; line-height: 1.45; }
   .page-title { color: #000 !important; border-bottom: 2px solid #000; padding-bottom: 4px; margin-top: 20px; }
   .chart-wrap { max-height: 220px; page-break-inside: avoid; }
 }
+/* ===== MODO TREINAMENTO ===== */
+.tut-btn { display:inline-flex; align-items:center; gap:6px; margin-left:8px; border-color: rgba(176,141,60,.6) !important; color:#e0c072 !important; }
+.tut-btn .ic { width:16px; height:16px; }
+body.tut-on #layout { margin-right: 380px; }
+body.tut-on .tut-btn { display:none !important; }
+#tut-painel { position:fixed; top:52px; right:0; bottom:0; width:380px; z-index:900; display:flex; flex-direction:column;
+  background: linear-gradient(180deg, #171a2b 0%, #12141f 100%); border-left:1px solid rgba(176,141,60,.35); box-shadow:-8px 0 24px rgba(0,0,0,.35); }
+.tut-topo { display:flex; align-items:center; justify-content:space-between; padding:12px 16px 8px; }
+.tut-modo { display:flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#e0c072; font-weight:700; }
+.tut-modo .ic { width:18px; height:18px; }
+.tut-x { background:none; border:1px solid var(--border); color:var(--text3); border-radius:6px; padding:3px 10px; cursor:pointer; font-size:11px; }
+.tut-x:hover { color:var(--red); border-color:var(--red); }
+.tut-xp { padding:0 16px 12px; border-bottom:1px solid var(--border); }
+.tut-xp-txt { display:flex; justify-content:space-between; font-size:11px; color:var(--text2); margin-bottom:5px; }
+.tut-xp-txt span:last-child { font-family:var(--mono); color:#e0c072; }
+.tut-bar { height:6px; background:rgba(255,255,255,.06); border-radius:3px; overflow:hidden; }
+#tut-bar-fill { height:100%; width:0; background:linear-gradient(90deg,#b08d3c,#e0c072); transition:width .5s; }
+.tut-corpo { flex:1; overflow-y:auto; padding:14px 16px 20px; }
+.tut-cap { font-size:15px; font-weight:700; color:var(--text); margin-bottom:10px; }
+.tut-hist { font-size:12.5px; line-height:1.6; color:var(--text2); border-left:2px solid #b08d3c; padding-left:12px; margin-bottom:14px; }
+.tut-hist p { margin:0 0 8px; }
+.tut-hist i { color:#e8dcc0; }
+.tut-explica { font-size:12px; line-height:1.55; color:var(--text2); background:rgba(124,106,255,.07); border:1px solid rgba(124,106,255,.2); border-radius:8px; padding:10px 12px; margin-bottom:14px; }
+.tut-rot { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--text3); margin-bottom:6px; font-weight:700; }
+.tut-mis { border:1px solid var(--border); border-radius:8px; padding:9px 10px; margin-bottom:8px; background:rgba(255,255,255,.02); font-size:12.5px; color:var(--text); }
+.tut-mis.ok { border-color:rgba(52,211,153,.4); background:rgba(52,211,153,.06); }
+.tut-mis-l { display:flex; gap:8px; align-items:flex-start; line-height:1.45; }
+.tut-mis-l > span:nth-child(2) { flex:1; }
+.tut-chk { flex-shrink:0; width:16px; height:16px; border-radius:4px; border:1px solid var(--text3); display:inline-flex; align-items:center; justify-content:center; font-size:11px; margin-top:1px; color:#34d399; }
+.tut-mis.ok .tut-chk { border-color:#34d399; background:rgba(52,211,153,.15); }
+.tut-mis-xp { flex-shrink:0; font-family:var(--mono); font-size:10px; color:#e0c072; margin-top:2px; }
+.tut-quiz { display:flex; flex-direction:column; gap:5px; margin:8px 0 0 24px; }
+.tut-op { text-align:left; background:rgba(255,255,255,.03); border:1px solid var(--border); color:var(--text2); border-radius:6px; padding:6px 9px; font-size:12px; cursor:pointer; }
+.tut-op:hover:not(:disabled) { border-color:var(--accent); color:var(--text); }
+.tut-op.certo { border-color:#34d399; color:#34d399; }
+.tut-op.errado { border-color:var(--red); color:var(--red); }
+.tut-op:disabled { cursor:default; }
+.tut-expl { margin:8px 0 0 24px; font-size:11.5px; line-height:1.5; color:var(--text2); }
+.tut-dica { margin:6px 0 0 24px; font-size:11.5px; line-height:1.5; color:var(--text2); }
+.tut-dica summary { cursor:pointer; color:var(--accent); font-size:11px; }
+.tut-pronto { margin-top:10px; font-size:12px; color:#34d399; }
+.tut-rodape { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 16px; border-top:1px solid var(--border); }
+.tut-rodape span { font-family:var(--mono); font-size:11px; color:var(--text3); }
+.tut-rodape .btn:disabled { opacity:.4; cursor:default; }
+.tut-toast { position:fixed; right:400px; bottom:24px; z-index:2000; background:#1f2a22; border:1px solid #34d399; color:#34d399; padding:10px 16px; border-radius:8px; font-size:13px; font-weight:600; box-shadow:0 6px 20px rgba(0,0,0,.4); transition:opacity .5s, transform .5s; }
+.tut-toast.ruim { background:#2a1f1f; border-color:var(--red); color:var(--red); }
+.tut-toast.sai { opacity:0; transform:translateY(8px); }
+.tut-final { font-size:14px; color:#e0c072; margin-top:6px; }
+@media (max-width: 1100px) { body.tut-on #layout { margin-right: 0; } #tut-painel { width: 100%; top:auto; height:46vh; } }
 </style>
 </head>
 <body>
@@ -384,6 +433,7 @@ textarea { overflow-y: hidden; resize: vertical; line-height: 1.45; }
   </div>
   <button onclick="saveSession()">Salvar</button>
   <button onclick="generatePDF()" class="primary">Relatorio</button>
+  <button class="btn tut-btn" onclick="tutIniciar()" title="Treinamento interativo: conduza um estudo RCM de exemplo passo a passo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Treinamento</button>
 </div>
 
 <div id="layout">
@@ -921,7 +971,7 @@ window.addEventListener('load', function() {
 });
 // Texto dentro de string JS num atributo onclick: escapa para JS e depois para HTML
 function jsAttr(t) { return esc(String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
-var ICONES = {"dash": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "acoes": "<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>", "contexto": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "sistemas": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>", "rbd": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>", "fmea": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "dd": "<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>", "historico": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "confiab": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "spare": "<path d=\"m7.5 4.27 9 5.15\"/><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "conclusao": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "editar": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "excluir": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>", "copiar": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "mover": "<path d=\"m18 8 4 4-4 4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"M2 12h20\"/>", "historia": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "refazer": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "esq": "<path d=\"m15 18-6-6 6-6\"/>", "dir": "<path d=\"m9 18 6-6-6-6\"/>", "abrir": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>"};
+var ICONES = {"formatura": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "dash": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "acoes": "<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>", "contexto": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "sistemas": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>", "rbd": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>", "fmea": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "dd": "<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>", "historico": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "confiab": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "spare": "<path d=\"m7.5 4.27 9 5.15\"/><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "conclusao": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "editar": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "excluir": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>", "copiar": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "mover": "<path d=\"m18 8 4 4-4 4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"M2 12h20\"/>", "historia": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "refazer": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "esq": "<path d=\"m15 18-6-6 6-6\"/>", "dir": "<path d=\"m9 18 6-6-6-6\"/>", "abrir": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>"};
 function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] || '') + '</svg>'; }
 // ============================================================
 // IDENTIDADE DOS ATIVOS — registros apontam para o ativo por ID (ativo_id).
@@ -2265,6 +2315,9 @@ function abrirNovidades() {
       '<div class="modal-title">Novidades desta atualização</div>' +
       '<div class="novidades">' +
       '<p style="color:var(--green)">Seus arquivos .json continuam abrindo normalmente — nada precisa ser feito.</p>' +
+      '<h4>Novo: modo treinamento</h4><ul>' +
+      '<li>O botão <b>Treinamento</b> (chapéu de formatura, no topo) abre um mini curso interativo: você conduz o estudo RCM de um carro de entrega, capítulo por capítulo, passando por todas as abas, com história, explicação de cada aba, missões, XP e certificado de conclusão em PDF no final.</li>' +
+      '<li>O seu estudo atual fica guardado e volta ao sair do treinamento. Nada do treino é salvo no seu arquivo.</li></ul>' +
       '<h4>Atualização de 17/12</h4><ul>' +
       '<li><b>Diretrizes:</b> Preditiva foi unificada em <b>CBM - Sob Condição</b>. "Revisão / Inspeção" passou a se chamar <b>Inspeção e Reparo</b>. Corretiva saiu da lista: no FMEA virou <b>Sem rotina de manutenção</b> e, no Diagrama Decisional, a decisão de manutenção à quebra virou <b>Quebra Otimizada (RTF)</b>. Arquivos antigos são convertidos ao abrir, e o cálculo de confiabilidade não muda.</li>' +
       '<li><b>Editar componentes</b> direto na árvore da Estrutura de Ativos, com o campo de funções secundárias. Mudar o sistema ou subsistema de um componente atualiza também o FMEA, o histórico e o spare dele.</li>' +
@@ -6079,5 +6132,320 @@ function generatePDF() {
 
 </script>
 
+<script>
+// Estudo de exemplo do modo treinamento (VAN-07, ficção didática)
+var TUT_DEMO = {"meta": {"nome": "Treinamento RCM - Carro de entrega VAN-07", "responsavel": "Instrutor RCM", "planta": "Frota de entregas (exemplo didático)", "pin": "", "criado": "2026-12-17T12:00:00.000Z", "tutorial": true}, "contexto": {"equipe": [{"nome": "Você", "funcao": "Facilitador do estudo"}, {"nome": "Marta", "funcao": "Mecânica da frota"}, {"nome": "João", "funcao": "Motorista"}, {"nome": "Paulo", "funcao": "Eletricista automotivo"}, {"nome": "Rafael", "funcao": "Comprador (saiu da empresa em out/2026)"}, {"nome": "Lia", "funcao": "Gestora da frota"}], "linha": "Frota urbana de entregas", "ctx-linha": "Frota urbana de entregas", "dt": "2026-12-01", "ctx-dt": "2026-12-01", "processo": "ENTREGA DE MERCADORIAS NA REGIÃO METROPOLITANA", "ctx-processo": "ENTREGA DE MERCADORIAS NA REGIÃO METROPOLITANA", "turnos": "", "ctx-turnos": "", "cap": "60 ENTREGAS POR DIA / 650 KG", "ctx-cap": "60 ENTREGAS POR DIA / 650 KG", "limites": "Do motor às rodas. Carroceria, ar-condicionado e multimídia ficam fora do estudo.", "ctx-limites": "Do motor às rodas. Carroceria, ar-condicionado e multimídia ficam fora do estudo.", "padroes": "Manual do fabricante, plano de revisões a cada 10.000 km", "ctx-padroes": "Manual do fabricante, plano de revisões a cada 10.000 km", "perguntas": {"ctx-q1": "VAN-07 – carro utilitário de entregas, motor 1.4 flex, 2019, 180.000 km", "ctx-q2": "Função principal: transportar até 650 kg de mercadorias por dia, sem atraso nas entregas. Secundárias: manter o motorista seguro e consumir pouco combustível."}}, "sistemas": [{"id": "UJZDE8G", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Bomba d'água", "funcao": "Circular o líquido de arrefecimento pelo motor e radiador", "funcao2": ""}, {"id": "XD6NCF1", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Radiador", "funcao": "Trocar calor do líquido de arrefecimento com o ar", "funcao2": ""}, {"id": "0EPF91D", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Eletroventilador do radiador", "funcao": "Forçar a passagem de ar pelo radiador em baixa velocidade", "funcao2": ""}, {"id": "HODZDOC", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Válvula termostática", "funcao": "Manter o motor na temperatura de trabalho (88 a 95 °C)", "funcao2": ""}, {"id": "9IS0J8H", "codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO", "item": "Bobina de ignição", "funcao": "Gerar alta tensão para a centelha das velas", "funcao2": ""}, {"id": "T9LGMXG", "codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO", "item": "Velas de ignição", "funcao": "Produzir a centelha na câmara de combustão", "funcao2": ""}, {"id": "9EDN581", "codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO", "item": "Bicos injetores", "funcao": "Dosar o combustível conforme o comando da central", "funcao2": ""}, {"id": "U33XTPL", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "funcao": "Fornecer energia para a partida e os consumidores com o motor desligado", "funcao2": ""}, {"id": "PFT75V2", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Motor de partida", "funcao": "Girar o motor até ele pegar", "funcao2": ""}, {"id": "SEH60KV", "codSis": "SIS-003", "codSub": "SIS-003.01", "sistema": "FREIOS E RODAS", "sub": "FREIO DIANTEIRO", "item": "Pinças de freio dianteiras", "funcao": "Pressionar as pastilhas contra os discos ao frear", "funcao2": ""}, {"id": "J50CE9U", "codSis": "SIS-003", "codSub": "SIS-003.01", "sistema": "FREIOS E RODAS", "sub": "FREIO DIANTEIRO", "item": "Discos e pastilhas dianteiros", "funcao": "Converter energia cinética em calor para parar o veículo", "funcao2": ""}, {"id": "VW53EFR", "codSis": "SIS-003", "codSub": "SIS-003.02", "sistema": "FREIOS E RODAS", "sub": "RODAS", "item": "Pneus", "funcao": "Garantir aderência e suportar a carga", "funcao2": ""}, {"id": "4EDT2SY", "codSis": "SIS-003", "codSub": "SIS-003.02", "sistema": "FREIOS E RODAS", "sub": "RODAS", "item": "Parafuso da roda", "funcao": "Fixar a roda no cubo", "funcao2": ""}, {"id": "WB3WKH5", "codSis": "SIS-004", "codSub": "SIS-004.01", "sistema": "TRANSMISSÃO", "sub": "EMBREAGEM E CÂMBIO", "item": "Kit de embreagem", "funcao": "Acoplar e desacoplar o motor da transmissão", "funcao2": ""}, {"id": "DNSIPZZ", "codSis": "SIS-004", "codSub": "SIS-004.01", "sistema": "TRANSMISSÃO", "sub": "EMBREAGEM E CÂMBIO", "item": "Câmbio manual 5 marchas", "funcao": "Ajustar torque e velocidade às condições de rodagem", "funcao2": ""}], "fmea": [{"id": "QDLMTT7", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "funcao": "Fornecer energia para a partida e os consumidores com o motor desligado", "falha": "Não fornecer energia para a partida", "modo": "Bateria descarregada por consumo com motor desligado", "efeito": "Veículo não sai para a rota", "s": 8, "o": 8, "d": 4, "rpn": 256, "tarefa": ["Sem rotina de manutenção"], "dd": "", "origem": ""}, {"id": "NS26LRW", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Eletroventilador do radiador", "ativo_id": "0EPF91D", "funcao": "Forçar a passagem de ar pelo radiador em baixa velocidade", "falha": "Não forçar o ar pelo radiador", "modo": "Relé do eletroventilador queimado", "efeito": "Superaquecimento em trânsito lento", "s": 8, "o": 6, "d": 5, "rpn": 240, "tarefa": ["Sem rotina de manutenção"], "dd": "", "origem": ""}, {"id": "BQCAB69", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Bomba d'água", "ativo_id": "UJZDE8G", "funcao": "Circular o líquido de arrefecimento pelo motor e radiador", "falha": "Não circular o líquido de arrefecimento", "modo": "Vazamento pelo selo mecânico", "efeito": "Superaquecimento e risco de dano ao motor", "s": 9, "o": 4, "d": 4, "rpn": 144, "tarefa": ["TBM - Por Tempo"], "dd": "", "origem": ""}, {"id": "M64P2G1", "codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO", "item": "Bobina de ignição", "ativo_id": "9IS0J8H", "funcao": "Gerar alta tensão para a centelha das velas", "falha": "Não gerar alta tensão", "modo": "Isolação da bobina trincada", "efeito": "Motor falhando, perda de potência", "s": 6, "o": 4, "d": 5, "rpn": 120, "tarefa": ["Sem rotina de manutenção"], "dd": "", "origem": ""}, {"id": "58Z6TNO", "codSis": "SIS-003", "codSub": "SIS-003.01", "sistema": "FREIOS E RODAS", "sub": "FREIO DIANTEIRO", "item": "Discos e pastilhas dianteiros", "ativo_id": "J50CE9U", "funcao": "Converter energia cinética em calor para parar o veículo", "falha": "Não converter energia em calor de forma eficaz", "modo": "Desgaste das pastilhas", "efeito": "Distância de frenagem maior", "s": 10, "o": 5, "d": 3, "rpn": 150, "tarefa": ["Inspeção e Reparo"], "dd": "", "origem": ""}, {"id": "VMIZWDI", "codSis": "SIS-004", "codSub": "SIS-004.01", "sistema": "TRANSMISSÃO", "sub": "EMBREAGEM E CÂMBIO", "item": "Kit de embreagem", "ativo_id": "WB3WKH5", "funcao": "Acoplar e desacoplar o motor da transmissão", "falha": "Não acoplar o motor à transmissão", "modo": "Desgaste do disco de embreagem", "efeito": "Veículo sem tração em subida", "s": 7, "o": 3, "d": 4, "rpn": 84, "tarefa": ["Inspeção e Reparo"], "dd": "", "origem": ""}], "historico": [{"id": "AG7I1MN", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "2025-02-10", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "BQNS6PU", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "2025-04-02", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "Q80IDW3", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "2025-06-21", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "706I8J7", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "0025-08-14", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "6B2LAJL", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "2025-11-03", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "J4H9DU7", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "2026-02-18", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "794G9DP", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "2026-05-30", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "MRCG629", "codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA", "item": "Bateria 60 Ah", "ativo_id": "U33XTPL", "dt": "2026-09-12", "ttr": 1, "custo": 0, "causa": "", "desc": "Não deu partida pela manhã, bateria descarregada"}, {"id": "BE2U66M", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Eletroventilador do radiador", "ativo_id": "0EPF91D", "dt": "2025-03-15", "ttr": 2, "custo": 0, "causa": "", "desc": "Ventoinha não ligou, temperatura subiu no trânsito"}, {"id": "R26846P", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Eletroventilador do radiador", "ativo_id": "0EPF91D", "dt": "2025-07-08", "ttr": 2, "custo": 0, "causa": "", "desc": "Ventoinha não ligou, temperatura subiu no trânsito"}, {"id": "7Q9M2I0", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Eletroventilador do radiador", "ativo_id": "0EPF91D", "dt": "2025-12-20", "ttr": 2, "custo": 0, "causa": "", "desc": "Ventoinha não ligou, temperatura subiu no trânsito"}, {"id": "HZ2UEP1", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Eletroventilador do radiador", "ativo_id": "0EPF91D", "dt": "2026-04-11", "ttr": 2, "custo": 0, "causa": "", "desc": "Ventoinha não ligou, temperatura subiu no trânsito"}, {"id": "ENTHJXJ", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Eletroventilador do radiador", "ativo_id": "0EPF91D", "dt": "2026-08-25", "ttr": 2, "custo": 0, "causa": "", "desc": "Ventoinha não ligou, temperatura subiu no trânsito"}, {"id": "QI3OGZ5", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Bomba d'água", "ativo_id": "UJZDE8G", "dt": "2025-05-19", "ttr": 4, "custo": 0, "causa": "", "desc": "Vazamento de líquido de arrefecimento pelo selo"}, {"id": "KOK16ZV", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Bomba d'água", "ativo_id": "UJZDE8G", "dt": "2026-01-27", "ttr": 4, "custo": 0, "causa": "", "desc": "Vazamento de líquido de arrefecimento pelo selo"}, {"id": "0MWUFXB", "codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO", "item": "Bomba d'água", "ativo_id": "UJZDE8G", "dt": "2026-10-04", "ttr": 4, "custo": 0, "causa": "", "desc": "Vazamento de líquido de arrefecimento pelo selo"}, {"id": "V932BYV", "codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO", "item": "Bobina de ignição", "ativo_id": "9IS0J8H", "dt": "2025-09-02", "ttr": 1.5, "custo": 0, "causa": "", "desc": "Motor falhando, luz de injeção acesa"}, {"id": "7S6EHOG", "codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO", "item": "Bobina de ignição", "ativo_id": "9IS0J8H", "dt": "2026-03-16", "ttr": 1.5, "custo": 0, "causa": "", "desc": "Motor falhando, luz de injeção acesa"}, {"id": "FQRCLRI", "codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO", "item": "Bobina de ignição", "ativo_id": "9IS0J8H", "dt": "2026-11-20", "ttr": 1.5, "custo": 0, "causa": "", "desc": "Motor falhando, luz de injeção acesa"}, {"id": "1QZJ865", "codSis": "SIS-003", "codSub": "SIS-003.01", "sistema": "FREIOS E RODAS", "sub": "FREIO DIANTEIRO", "item": "Discos e pastilhas dianteiros", "ativo_id": "J50CE9U", "dt": "2025-08-05", "ttr": 2, "custo": 0, "causa": "", "desc": "Ruído metálico ao frear, pastilha no fim"}, {"id": "UFRDL1E", "codSis": "SIS-003", "codSub": "SIS-003.01", "sistema": "FREIOS E RODAS", "sub": "FREIO DIANTEIRO", "item": "Discos e pastilhas dianteiros", "ativo_id": "J50CE9U", "dt": "2026-06-14", "ttr": 2, "custo": 0, "causa": "", "desc": "Ruído metálico ao frear, pastilha no fim"}, {"id": "RBFQFOE", "codSis": "SIS-003", "codSub": "SIS-003.02", "sistema": "FREIOS E RODAS", "sub": "RODAS", "item": "Pneus", "ativo_id": "VW53EFR", "dt": "2025-10-22", "ttr": 1, "custo": 0, "causa": "", "desc": "Pneu furado na rota"}, {"id": "QH3AV90", "codSis": "SIS-003", "codSub": "SIS-003.02", "sistema": "FREIOS E RODAS", "sub": "RODAS", "item": "Pneus", "ativo_id": "VW53EFR", "dt": "2026-07-03", "ttr": 1, "custo": 0, "causa": "", "desc": "Pneu furado na rota"}, {"id": "RIC7PHK", "codSis": "SIS-004", "codSub": "SIS-004.01", "sistema": "TRANSMISSÃO", "sub": "EMBREAGEM E CÂMBIO", "item": "Kit de embreagem", "ativo_id": "WB3WKH5", "dt": "2026-03-02", "ttr": 8, "custo": 0, "causa": "", "desc": "Embreagem patinando em subida"}], "acoes": [], "spare": [], "dd_results": [], "rbd_structure": [], "revisoes": [], "_sistemas_ref": [{"codSis": "SIS-001", "sistema": "MOTOR"}, {"codSis": "SIS-002", "sistema": "SISTEMA ELÉTRICO"}, {"codSis": "SIS-003", "sistema": "FREIOS E RODAS"}, {"codSis": "SIS-004", "sistema": "TRANSMISSÃO"}], "_sub_ref": [{"codSis": "SIS-001", "codSub": "SIS-001.01", "sistema": "MOTOR", "sub": "ARREFECIMENTO"}, {"codSis": "SIS-001", "codSub": "SIS-001.02", "sistema": "MOTOR", "sub": "IGNIÇÃO E INJEÇÃO"}, {"codSis": "SIS-002", "codSub": "SIS-002.01", "sistema": "SISTEMA ELÉTRICO", "sub": "PARTIDA E CARGA"}, {"codSis": "SIS-003", "codSub": "SIS-003.01", "sistema": "FREIOS E RODAS", "sub": "FREIO DIANTEIRO"}, {"codSis": "SIS-003", "codSub": "SIS-003.02", "sistema": "FREIOS E RODAS", "sub": "RODAS"}, {"codSis": "SIS-004", "codSub": "SIS-004.01", "sistema": "TRANSMISSÃO", "sub": "EMBREAGEM E CÂMBIO"}], "cfg": {"censura": true, "mtbfPadrao": 8760}, "nomeEquipamento": "VAN-07 – Carro de entrega", "rbd_tree": {"id": "5FK2Z9R", "t": "serie", "c": [{"id": "I19R0WY", "t": "serie", "nome": "Arrefecimento", "c": [{"id": "OJFLJOO", "t": "item", "ref": "Bomba d'água", "aid": "UJZDE8G"}, {"id": "A5LQSAJ", "t": "item", "ref": "Radiador", "aid": "XD6NCF1"}, {"id": "08XUI6D", "t": "item", "ref": "Eletroventilador do radiador", "aid": "0EPF91D"}, {"id": "39ZZZZG", "t": "item", "ref": "Válvula termostática", "aid": "HODZDOC"}]}, {"id": "4ZDMEN2", "t": "serie", "nome": "Ignição e injeção", "c": [{"id": "KHVDGAJ", "t": "item", "ref": "Bobina de ignição", "aid": "9IS0J8H"}, {"id": "8GXBENY", "t": "item", "ref": "Velas de ignição", "aid": "T9LGMXG"}, {"id": "JQWX4HH", "t": "item", "ref": "Bicos injetores", "aid": "9EDN581"}, {"id": "5344TFJ", "t": "item", "ref": "Bateria 60 Ah", "aid": "U33XTPL"}]}, {"id": "GVQ4K7B", "t": "serie", "nome": "Partida e carga", "c": [{"id": "N7XJ8B7", "t": "item", "ref": "Bateria 60 Ah", "aid": "U33XTPL"}, {"id": "TFQ7XKW", "t": "item", "ref": "Motor de partida", "aid": "PFT75V2"}]}, {"id": "O886VOM", "t": "serie", "nome": "Freios", "c": [{"id": "PZOM75W", "t": "item", "ref": "Pinças de freio dianteiras", "aid": "SEH60KV"}, {"id": "BBR4QMW", "t": "item", "ref": "Discos e pastilhas dianteiros", "aid": "J50CE9U"}]}, {"id": "2WXFOGO", "t": "serie", "nome": "Rodas", "c": [{"id": "4MVN4A4", "t": "item", "ref": "Pneus", "aid": "VW53EFR"}, {"id": "WFHYM4L", "t": "item", "ref": "Parafuso da roda", "aid": "4EDT2SY"}]}, {"id": "1VFZ3ZF", "t": "serie", "nome": "Transmissão", "c": [{"id": "KKIBJ3J", "t": "item", "ref": "Kit de embreagem", "aid": "WB3WKH5"}, {"id": "4WJ99IB", "t": "item", "ref": "Câmbio manual 5 marchas", "aid": "DNSIPZZ"}]}]}};
+// ============================================================
+// MODO TREINAMENTO — mini curso interativo (estudo de exemplo: carro de entrega)
+// Carrega um estudo de demonstração, guia o usuário por todas as abas com uma
+// história e missões checadas no próprio estado do estudo. O estudo real fica
+// guardado em memória e volta ao sair; nada do treino é gravado no autosave.
+// ============================================================
+var TUT = null; // { cap, feitas:{}, quiz:{}, xp, visitou:{}, backup }
+
+function tutAtivo(re) { return (S.sistemas || []).filter(function(s) { return re.test(s.item); })[0] || null; }
+function tutBateria() { return tutAtivo(/bateria/i); }
+function tutAlternador() { return tutAtivo(/alternador/i); }
+function tutModosDe(a) { return a ? (S.fmea || []).filter(function(f) { return doAtivo(f, a.id); }) : []; }
+function tutDecidido(a) {
+  var ids = tutModosDe(a).map(function(f) { return f.id; });
+  return ids.length > 0 && (S.dd_results || []).some(function(r) { return r && ids.indexOf(r.fmea_id) >= 0; });
+}
+function tutFolhas(a) { return a ? rbdLeaves(rbdTree()).filter(function(L) { return L.aid === a.id; }).length : 0; }
+
+var TUT_NIVEIS = [[0, 'Aprendiz de confiabilidade'], [150, 'Analista de manutenção'], [350, 'Analista de confiabilidade'], [550, 'Especialista RCM']];
+function tutNivel(xp) { var n = TUT_NIVEIS[0][1]; TUT_NIVEIS.forEach(function(l) { if (xp >= l[0]) n = l[1]; }); return n; }
+
+var TUT_CAPS = [
+  { aba: 'dash', titulo: 'Prólogo · A van que não pega',
+    historia: '<p>Segunda-feira, 7h40. O João liga do pátio: <i>"A VAN-07 não pegou de novo. Já é a oitava vez no ano."</i></p>' +
+      '<p>A Lia, gestora da frota, chama você na sala: <i>"Cada dia parada são 60 entregas atrasadas. Quero um estudo RCM dessa van até o fim do mês. Você conduz, a Marta e o Paulo te ajudam."</i></p>' +
+      '<p>RCM (Manutenção Centrada em Confiabilidade) é um método para decidir, falha por falha, qual manutenção vale a pena fazer. Este app guia o estudo de ponta a ponta. Você vai passar por todas as abas, uma por capítulo.</p>',
+    explica: 'O <b>Dashboard</b> é o painel do estudo: quantos ativos e modos de falha já foram mapeados, quantos são críticos, quantas ações estão abertas e quanto as falhas já custaram.',
+    missoes: [
+      { id: 'q-ativos', txt: 'Confira no Dashboard: quantos ativos estão mapeados?', xp: 20, quiz: { op: ['9', '15', '24'], ok: '15', expl: 'Os 15 ativos são os componentes da árvore de ativos. Daqui a pouco você vai mexer nessa lista.' } }
+    ] },
+  { aba: 'acoes', titulo: 'Capítulo 1 · O plano de ações',
+    historia: '<p>A Lia abriu o plano do estudo e já colocou as tarefas no seu nome. <i>"Vai marcando conforme fizer, que eu acompanho por aqui."</i></p>',
+    explica: 'O <b>Plano de Ações</b> organiza o estudo: quem faz o quê e até quando. Ações atrasadas aparecem em vermelho e no aviso ao abrir o app. Neste treino, cada missão é uma ação do plano: quando você cumpre a missão, a ação muda para Concluído sozinha.',
+    missoes: [
+      { id: 'v-acoes', txt: 'Abra o Plano de Ações e veja as suas missões listadas como ações.', xp: 10, check: function() { return TUT.visitou.acoes; } }
+    ] },
+  { aba: 'contexto', titulo: 'Capítulo 2 · O contexto operacional',
+    historia: '<p>Antes de falar de falha, é preciso saber o que a van <b>deve</b> fazer e em que condições. A Marta lembra: <i>"A gente roda em dois turnos desde março, isso muda tudo no desgaste."</i></p>' +
+      '<p>E a Lia avisa: <i>"O Rafael, de compras, saiu da empresa em outubro. Tira ele da equipe do estudo."</i></p>',
+    explica: 'O <b>Contexto Operacional</b> descreve o equipamento, sua função principal e secundárias, os limites do estudo (o que entra e o que fica de fora), o regime de operação e a equipe. Uma falha só existe em relação a uma função, então tudo começa aqui.',
+    missoes: [
+      { id: 'turnos', txt: 'Preencha o campo <b>Turnos</b> com o regime de operação (2 turnos).', xp: 25, dica: 'Na aba Contexto Operacional, em Dados Gerais, digite no campo Turnos. Salva sozinho.',
+        check: function() { return String(ctxGeralValor('ctx-turnos') || '').trim().length > 0; } },
+      { id: 'rafael', txt: 'Remova o <b>Rafael</b> da equipe do estudo.', xp: 25, dica: 'Na tabela Equipe, clique no botão vermelho da linha do Rafael.',
+        check: function() { return !((S.contexto || {}).equipe || []).some(function(m) { return /rafael/i.test(m.nome); }); } }
+    ] },
+  { aba: 'sistemas', titulo: 'Capítulo 3 · A árvore de ativos',
+    historia: '<p>O Paulo olha a árvore e franze a testa: <i>"Parafuso da roda como ativo? Isso é peça. E cadê o alternador? É ele que carrega a bateria."</i></p>',
+    explica: 'A <b>Estrutura de Ativos</b> divide o equipamento em sistemas, subsistemas e componentes (ativos). Ativo é o que cumpre uma função: motor, bomba, bateria. Peças como parafusos e rolamentos entram como causa no FMEA e como item no Spare Parts, não como ativo.',
+    missoes: [
+      { id: 'parafuso', txt: 'Exclua o ativo <b>Parafuso da roda</b> (é peça, não ativo).', xp: 30, dica: 'Na tabela Ativos Funcionais, clique no botão vermelho da linha "Parafuso da roda". O RBD é limpo junto.',
+        check: function() { return !tutAtivo(/parafuso/i); } },
+      { id: 'alternador', txt: 'Cadastre o <b>Alternador</b> no subsistema PARTIDA E CARGA.', xp: 40, dica: 'Clique em "+ Componente", escolha o subsistema PARTIDA E CARGA, nome "Alternador" e a função "Gerar energia e recarregar a bateria com o motor ligado".',
+        check: function() { var a = tutAlternador(); return !!a && /partida/i.test(a.sub); } }
+    ] },
+  { aba: 'historico', titulo: 'Capítulo 4 · O histórico de falhas',
+    historia: '<p>A Marta exportou as ordens de manutenção do sistema da frota. <i>"Tem uma data esquisita aí, alguém digitou o ano errado."</i></p>' +
+      '<p>No meio da conversa, o telefone toca. É o João: <i>"A van parou de novo na rota. Luz da bateria acesa, o Paulo disse que foi o alternador."</i></p>',
+    explica: 'O <b>Histórico de Falhas</b> é a base dos números: as datas entre falhas viram o MTBF e o formato da curva de falha (β). Uma data errada distorce tudo. Cada falha pode ser ligada a um modo de falha do FMEA, para depois saber se a tarefa escolhida funcionou.',
+    missoes: [
+      { id: 'data', txt: 'Corrija a falha da Bateria com data no <b>ano 0025</b> (o certo é 14/08/2025).', xp: 40, dica: 'Ordene ou procure pela Bateria, abra a falha de 14/08/0025 no botão de editar e corrija o ano para 2025.',
+        check: function() { return !(S.historico || []).some(function(h) { return String(h.dt || '').slice(0, 4) < '2000'; }); } },
+      { id: 'falha-alt', txt: 'Registre a falha de hoje do <b>Alternador</b> (1,5 h de reparo).', xp: 30, dica: 'Clique em "+ Falha", escolha o sistema elétrico, PARTIDA E CARGA e o Alternador, a data de hoje, 1,5 h e a descrição.',
+        check: function() { var a = tutAlternador(); return !!a && (S.historico || []).some(function(h) { return doAtivo(h, a.id); }); } }
+    ] },
+  { aba: 'rbd', titulo: 'Capítulo 5 · O diagrama de blocos',
+    historia: '<p>Para saber quanto cada falha pesa na van inteira, o Paulo desenha como os componentes dependem uns dos outros. <i>"Olha, a bateria apareceu duas vezes. Assim ela conta em dobro."</i></p>',
+    explica: 'O <b>Diagrama RBD</b> (diagrama de blocos de confiabilidade) mostra o caminho da entrada à saída. Blocos em <b>série</b>: se um falha, o sistema para. Blocos em <b>paralelo</b>: um cobre o outro (ex.: dois pneus estepe). Cada ativo deve aparecer uma vez só.',
+    missoes: [
+      { id: 'rbd-bat', txt: 'Remova a <b>Bateria</b> duplicada do grupo Ignição e injeção.', xp: 40, dica: 'Abra o grupo Ignição e injeção, clique no bloco Bateria 60 Ah e use Remover (ou a tecla Delete). Deve sobrar só a bateria do grupo Partida e carga.',
+        check: function() { return tutFolhas(tutBateria()) === 1; } },
+      { id: 'rbd-alt', txt: 'Coloque o <b>Alternador</b> no diagrama, em série no grupo Partida e carga.', xp: 40, dica: 'Escolha o Alternador na lista de ativos do RBD, clique no bloco Motor de partida e use "Em série".',
+        check: function() { return tutFolhas(tutAlternador()) >= 1; } }
+    ] },
+  { aba: 'fmea', titulo: 'Capítulo 6 · O FMEA',
+    historia: '<p>Hora do workshop. Marta, Paulo e João em volta da mesa. Para cada componente, a pergunta é: <i>de que jeito ele pode falhar, e o que acontece quando falha?</i></p>',
+    explica: 'O <b>FMEA</b> lista, para cada ativo, a falha funcional (a função que deixa de cumprir), o modo de falha (a causa física) e o efeito. Cada modo recebe notas de 1 a 10 de <b>Severidade</b>, <b>Ocorrência</b> e <b>Detecção</b>; o produto é o <b>RPN</b>, que ordena a prioridade.',
+    missoes: [
+      { id: 'q-rpn', txt: 'Qual modo de falha tem o maior RPN no FMEA?', xp: 25, quiz: { op: ['Vazamento pelo selo (Bomba d\'água)', 'Bateria descarregada (Bateria 60 Ah)', 'Relé queimado (Eletroventilador)'], ok: 'Bateria descarregada (Bateria 60 Ah)', expl: 'RPN 256 (8 × 8 × 4). Severidade alta porque a van não sai, e ocorrência alta pelo histórico.' } },
+      { id: 'fmea-alt', txt: 'Cadastre um modo de falha para o <b>Alternador</b> (ex.: escovas gastas, não carrega a bateria).', xp: 40, dica: 'Clique em "+ Modo de Falha", escolha o Alternador, descreva a falha funcional ("Não recarregar a bateria"), o modo ("Escovas gastas") e o efeito ("Van para na rota"), e dê as notas S, O e D.',
+        check: function() { return tutModosDe(tutAlternador()).length > 0; } }
+    ] },
+  { aba: 'dd', titulo: 'Capítulo 7 · O diagrama decisional',
+    historia: '<p>Agora vem o coração do RCM. Para cada modo de falha, a equipe responde a uma sequência de perguntas de sim ou não, e o diagrama aponta a manutenção que faz sentido.</p>',
+    explica: 'O <b>Diagrama Decisional</b> segue a lógica da norma SAE JA1011: a falha é evidente ou oculta? Afeta segurança, operação ou só custo? Existe uma tarefa por condição viável? Por tempo? Se nada compensa, roda até falhar ou reprojeta. O resultado vira a estratégia do modo de falha.',
+    missoes: [
+      { id: 'dd-bat', txt: 'Decida no diagrama a estratégia do modo de falha da <b>Bateria</b>.', xp: 50, dica: 'Na lista da esquerda, clique no modo "Bateria descarregada…" e responda às perguntas até aparecer a diretriz e clique em <b>Vincular ao FMEA</b>. Dica de engenharia: a tensão e o teste de carga mostram a bateria fraca antes de ela deixar a van na mão.',
+        check: function() { return tutDecidido(tutBateria()); } },
+      { id: 'dd-alt', txt: 'Decida também a estratégia do modo de falha do <b>Alternador</b>.', xp: 40, dica: 'Mesmo caminho: clique no modo do Alternador na lista, responda às perguntas e clique em <b>Vincular ao FMEA</b>.',
+        check: function() { return tutDecidido(tutAlternador()); } }
+    ] },
+  { aba: 'confiab', titulo: 'Capítulo 8 · A confiabilidade',
+    historia: '<p>A Lia quer números: <i>"Depois disso tudo, a van vai parar menos? Quanto?"</i></p>',
+    explica: 'A aba <b>Confiabilidade</b> usa o histórico para calcular o <b>MTBF</b> (tempo médio entre falhas) e o <b>β</b> de cada ativo: β &lt; 1 indica mortalidade infantil, β ≈ 1 falha aleatória, β &gt; 1 desgaste. Com o RBD, calcula o sistema inteiro e compara o cenário atual com o simulado após as decisões. O indicador que conta é falhas por ano.',
+    missoes: [
+      { id: 'q-peso', txt: 'Qual componente mais derruba a confiabilidade da VAN-07?', xp: 30, quiz: { op: ['Bomba d\'água', 'Bateria 60 Ah', 'Kit de embreagem'], ok: 'Bateria 60 Ah', expl: 'É o ativo com mais falhas no histórico e o menor MTBF (cerca de 2.000 h). O β dela sai maior que 1, ou seja, desgaste: a bateria envelhece e falha cada vez mais. Por isso é o primeiro alvo do estudo.' } },
+      { id: 'q-tempo', txt: 'Uma troca preventiva por tempo reduz falhas de um ativo com falha aleatória (β ≈ 1)?', xp: 30, quiz: { op: ['Sim, sempre reduz', 'Não, a idade não muda o risco', 'Só se for trocado todo mês'], ok: 'Não, a idade não muda o risco', expl: 'Com falha aleatória, uma peça nova tem o mesmo risco de uma usada. A troca por tempo só ajuda quando há desgaste (β > 1). Para falha aleatória, a saída é monitorar a condição ou aceitar a falha.' } }
+    ] },
+  { aba: 'spare', titulo: 'Capítulo 9 · As peças de reposição',
+    historia: '<p>A Marta lembra de um detalhe: <i>"Não adianta decidir trocar a bateria antes de ela morrer se não tiver bateria no almoxarifado."</i></p>',
+    explica: 'O <b>Spare Parts</b> lista as peças de reposição de cada ativo, com quantidade e valor. Ele liga a estratégia ao estoque: uma tarefa decidida no RCM precisa da peça disponível na hora certa.',
+    missoes: [
+      { id: 'spare-bat', txt: 'Cadastre uma <b>bateria 60 Ah reserva</b> como peça da Bateria.', xp: 30, dica: 'Clique em "+ Peça", escolha o sistema elétrico, PARTIDA E CARGA e a Bateria 60 Ah, descreva a peça, quantidade 1 e o valor.',
+        check: function() { var a = tutBateria(); return !!a && (S.spare || []).some(function(p) { return doAtivo(p, a.id); }); } }
+    ] },
+  { aba: 'conclusao', titulo: 'Capítulo 10 · A conclusão',
+    historia: '<p>Fim do mês. A Lia abre a página de conclusão no projetor: <i>"Fecha o estudo. A partir de hoje a gente mede se a van passou a parar menos."</i></p>',
+    explica: 'A <b>Conclusão</b> resume o estudo: mudança de estratégia (antes × depois do diagrama decisional) e projeção de confiabilidade. <b>Concluir</b> congela a linha de base e bloqueia a edição; a partir daí, a <b>Verificação</b> compara as falhas novas com a projeção e diz se o ganho se confirmou.',
+    missoes: [
+      { id: 'concluir', txt: 'Conclua o estudo da VAN-07.', xp: 50, dica: 'Clique em "Concluir estudo", preencha nome, função e matrícula (pode ser fictícia) e confirme.',
+        check: function() { return estudoTravado(); } }
+    ] }
+];
+
+function tutMissoes() { var l = []; TUT_CAPS.forEach(function(c, ci) { c.missoes.forEach(function(m) { l.push({ m: m, ci: ci }); }); }); return l; }
+function tutXpTotal() { return tutMissoes().reduce(function(a, x) { return a + x.m.xp; }, 0); }
+
+function tutIniciar() {
+  if (TUT) return;
+  if (!confirm('Entrar no modo treinamento?\n\nVocê vai conduzir um estudo RCM de exemplo (um carro de entrega), passando por todas as abas do app.\n\nSeu estudo atual fica guardado e volta quando você sair do treinamento. Nada do treino é salvo no seu arquivo.')) return;
+  TUT = { cap: 0, feitas: {}, quiz: {}, xp: 0, visitou: {}, backup: { S: S, sa: sessionActive, fh: (typeof fileHandle !== 'undefined' ? fileHandle : null) } };
+  try { fileHandle = null; } catch (e) {}
+  var demo = clone(TUT_DEMO);
+  demo.acoes = tutMissoes().map(function(x, i) {
+    return { id: 'TUT' + i, resp: 'Você', acao: TUT_CAPS[x.ci].titulo.split(' · ')[1] + ': ' + x.m.txt.replace(/<[^>]+>/g, ''), status: 'Não iniciado', dt: hojeISO(), dias: 1 + x.ci, _tut: x.m.id };
+  });
+  S = demo;
+  sessionActive = true;
+  document.body.classList.add('tut-on');
+  bootApp();
+  tutMontarPainel();
+  tutRender();
+  irPara('dash');
+  TUT.timer = setInterval(tutChecar, 700);
+}
+
+function tutSair(semPerguntar) {
+  if (!TUT) return;
+  if (!semPerguntar && !confirm('Sair do treinamento? O progresso do treino é perdido e o seu estudo volta para a tela.')) return;
+  clearInterval(TUT.timer);
+  var b = TUT.backup;
+  TUT = null;
+  S = b.S; sessionActive = b.sa;
+  try { fileHandle = b.fh; } catch (e) {}
+  document.body.classList.remove('tut-on');
+  var p = document.getElementById('tut-painel'); if (p) p.remove();
+  document.querySelectorAll('.overlay.open').forEach(function(o) { o.classList.remove('open'); });
+  bootApp();
+  irPara('dash');
+}
+
+function tutChecar() {
+  if (!TUT) return;
+  var mudou = false;
+  tutMissoes().forEach(function(x) {
+    var m = x.m;
+    if (TUT.feitas[m.id] || !m.check || x.ci > TUT.cap) return;
+    var ok = false;
+    try { ok = !!m.check(); } catch (e) { ok = false; }
+    if (ok) { tutConcluir(m); mudou = true; }
+  });
+  if (mudou) tutRender();
+}
+
+function tutConcluir(m) {
+  if (TUT.feitas[m.id]) return;
+  TUT.feitas[m.id] = true;
+  TUT.xp += m.xp;
+  (S.acoes || []).forEach(function(a) { if (a._tut === m.id) a.status = 'Concluído'; });
+  try { renderAcoes(); } catch (e) {}
+  tutToast('+' + m.xp + ' XP · Missão cumprida');
+}
+
+function tutCapCompleto(ci) { return TUT_CAPS[ci].missoes.every(function(m) { return TUT.feitas[m.id]; }); }
+
+function tutResponder(mid, op) {
+  var m = null; tutMissoes().forEach(function(x) { if (x.m.id === mid) m = x.m; });
+  if (!m || TUT.feitas[mid]) return;
+  TUT.quiz[mid] = op;
+  if (op === m.quiz.ok) tutConcluir(m);
+  else tutToast('Ainda não. Confira na tela e tente de novo.', true);
+  tutRender();
+}
+
+function tutAvancar() {
+  if (!tutCapCompleto(TUT.cap)) return;
+  if (TUT.cap < TUT_CAPS.length - 1) { TUT.cap++; tutRender(); irPara(TUT_CAPS[TUT.cap].aba); document.getElementById('tut-corpo').scrollTop = 0; }
+  else tutEpilogo();
+}
+function tutVoltar() { if (TUT.cap > 0) { TUT.cap--; tutRender(); irPara(TUT_CAPS[TUT.cap].aba); } }
+
+function tutMontarPainel() {
+  var p = document.createElement('div');
+  p.id = 'tut-painel';
+  p.innerHTML = '<div class="tut-topo"><div class="tut-modo">' + ic('formatura') + ' Modo treinamento</div>' +
+    '<button class="tut-x" onclick="tutSair()" title="Sair do treinamento">Sair</button></div>' +
+    '<div class="tut-xp"><div class="tut-xp-txt"><span id="tut-nivel"></span><span id="tut-xp-num"></span></div><div class="tut-bar"><div id="tut-bar-fill"></div></div></div>' +
+    '<div id="tut-corpo" class="tut-corpo"></div>' +
+    '<div class="tut-rodape"><button class="btn btn-sm" id="tut-voltar" onclick="tutVoltar()">' + ic('esq') + ' Anterior</button>' +
+    '<span id="tut-pag"></span><button class="btn btn-sm btn-primary" id="tut-avancar" onclick="tutAvancar()">Próximo ' + ic('dir') + '</button></div>';
+  document.body.appendChild(p);
+}
+
+function tutRender() {
+  if (!TUT) return;
+  var c = TUT_CAPS[TUT.cap], total = tutXpTotal();
+  document.getElementById('tut-nivel').textContent = tutNivel(TUT.xp);
+  document.getElementById('tut-xp-num').textContent = TUT.xp + ' / ' + total + ' XP';
+  document.getElementById('tut-bar-fill').style.width = Math.round(100 * TUT.xp / total) + '%';
+  var h = '<div class="tut-cap">' + esc(c.titulo) + '</div>' +
+    '<div class="tut-hist">' + c.historia + '</div>' +
+    '<div class="tut-explica"><div class="tut-rot">Nesta aba</div>' + c.explica +
+    '<div><button class="btn btn-sm" style="margin-top:8px" onclick="irPara(\'' + c.aba + '\')">Ir para a aba</button></div></div>' +
+    '<div class="tut-rot">Missões</div>';
+  c.missoes.forEach(function(m) {
+    var ok = !!TUT.feitas[m.id];
+    h += '<div class="tut-mis' + (ok ? ' ok' : '') + '"><div class="tut-mis-l"><span class="tut-chk">' + (ok ? '✓' : '') + '</span><span>' + m.txt + '</span><span class="tut-mis-xp">' + m.xp + ' XP</span></div>';
+    if (m.quiz) {
+      h += '<div class="tut-quiz">' + m.quiz.op.map(function(o) {
+        var cls = TUT.quiz[m.id] === o ? (o === m.quiz.ok ? ' certo' : ' errado') : '';
+        return '<button class="tut-op' + cls + '"' + (ok ? ' disabled' : '') + ' onclick="tutResponder(\'' + m.id + '\',\'' + jsAttr(o) + '\')">' + esc(o) + '</button>';
+      }).join('') + '</div>';
+      if (ok) h += '<div class="tut-expl">' + m.quiz.expl + '</div>';
+    } else if (!ok && m.dica) {
+      h += '<details class="tut-dica"><summary>Dica</summary>' + m.dica + '</details>';
+    }
+    h += '</div>';
+  });
+  var completo = tutCapCompleto(TUT.cap);
+  if (completo) h += '<div class="tut-pronto">Capítulo concluído. ' + (TUT.cap < TUT_CAPS.length - 1 ? 'Clique em Próximo para seguir a história.' : 'Clique em Próximo para receber o seu certificado.') + '</div>';
+  document.getElementById('tut-corpo').innerHTML = h;
+  document.getElementById('tut-pag').textContent = (TUT.cap + 1) + ' / ' + TUT_CAPS.length;
+  document.getElementById('tut-voltar').disabled = TUT.cap === 0;
+  var av = document.getElementById('tut-avancar');
+  av.disabled = !completo;
+  av.innerHTML = (TUT.cap === TUT_CAPS.length - 1 ? 'Certificado ' : 'Próximo ') + ic('dir');
+}
+
+function tutToast(txt, ruim) {
+  var t = document.createElement('div');
+  t.className = 'tut-toast' + (ruim ? ' ruim' : '');
+  t.textContent = txt;
+  document.body.appendChild(t);
+  setTimeout(function() { t.classList.add('sai'); }, 1800);
+  setTimeout(function() { t.remove(); }, 2400);
+}
+
+function tutEpilogo() {
+  var h = '<div class="modal-title">' + ic('formatura') + ' Estudo concluído</div>' +
+    '<div class="tut-hist"><p>Três meses depois, a Lia manda uma mensagem: <i>"A VAN-07 não parou mais por bateria. O teste de carga pegou duas baterias fracas antes de elas deixarem o João na mão."</i></p>' +
+    '<p>Você conduziu um estudo RCM completo: contexto, árvore de ativos, histórico, RBD, FMEA, diagrama decisional, confiabilidade, peças de reposição e conclusão. No estudo real, o caminho é o mesmo.</p></div>' +
+    '<div class="tut-final"><b>' + TUT.xp + ' XP</b> · ' + esc(tutNivel(TUT.xp)) + '</div>' +
+    '<div class="form-group" style="margin-top:12px"><label>Seu nome para o certificado</label><input id="tut-nome" placeholder="Nome completo"></div>' +
+    '<div class="modal-btns"><button class="btn" onclick="closeModal(\'modal-item\')">Fechar</button>' +
+    '<button class="btn" onclick="tutSair(true)">Sair do treinamento</button>' +
+    '<button class="btn btn-primary" onclick="tutCertificado()">Gerar certificado (PDF)</button></div>';
+  document.getElementById('modal-item-content').innerHTML = h;
+  document.getElementById('modal-item').classList.add('open');
+}
+
+function tutCertificado() {
+  var nome = (document.getElementById('tut-nome') || {}).value;
+  nome = String(nome || '').trim();
+  if (!nome) { alert('Digite o seu nome.'); return; }
+  var d = new Date(), data = d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  var cod = hashTexto(nome + '|' + d.toISOString().slice(0, 10) + '|' + TUT.xp).toUpperCase();
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Certificado RCM - ' + esc(nome) + '</title><style>' +
+    '@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:#1d2433;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.pg{width:297mm;height:210mm;padding:14mm;background:#f7f5ef}' +
+    '.moldura{height:100%;border:2.5px solid #2e3a59;outline:1px solid #b08d3c;outline-offset:-8px;padding:18mm 22mm;display:flex;flex-direction:column;align-items:center;text-align:center}' +
+    '.marca{font-family:Consolas,monospace;letter-spacing:.3em;font-size:11pt;color:#2e3a59}' +
+    'h1{font-size:34pt;font-weight:normal;margin:10mm 0 2mm;letter-spacing:.06em}' +
+    '.sub{font-size:12pt;color:#5b6378;font-style:italic}' +
+    '.nome{font-size:30pt;margin:12mm 0 4mm;padding:0 12mm 3mm;border-bottom:1px solid #b08d3c}' +
+    '.txt{font-size:13pt;line-height:1.6;max-width:210mm}' +
+    '.rodape{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;font-size:10pt;color:#5b6378;font-family:Arial,sans-serif}' +
+    '.selo{width:26mm;height:26mm;border-radius:50%;border:2px solid #b08d3c;display:flex;align-items:center;justify-content:center;color:#b08d3c;font-family:Consolas,monospace;font-size:9pt;line-height:1.2}' +
+    '</style></head><body><div class="pg"><div class="moldura">' +
+    '<div class="marca">RCM-APP</div>' +
+    '<h1>CERTIFICADO DE CONCLUSÃO</h1>' +
+    '<div class="sub">Treinamento interativo de Manutenção Centrada em Confiabilidade</div>' +
+    '<div class="nome">' + esc(nome) + '</div>' +
+    '<div class="txt">concluiu o treinamento interativo do RCM-APP, conduzindo um estudo RCM completo do veículo de exemplo VAN-07: contexto operacional, árvore de ativos, histórico de falhas, diagrama de blocos (RBD), FMEA, diagrama decisional, análise de confiabilidade, peças de reposição e conclusão do estudo.<br>' +
+    'Pontuação: <b>' + TUT.xp + ' XP</b> · Nível: <b>' + esc(tutNivel(TUT.xp)) + '</b></div>' +
+    '<div class="rodape"><div style="text-align:left">Emitido em ' + esc(data) + '<br>Código ' + cod + '</div>' +
+    '<div class="selo">RCM<br>' + d.getFullYear() + '</div>' +
+    '<div style="text-align:right;max-width:90mm">Certificado de conclusão de treinamento.<br>Não constitui certificação profissional.</div></div>' +
+    '</div></div></body></html>';
+  var f = document.getElementById('tut-print');
+  if (f) f.remove();
+  f = document.createElement('iframe');
+  f.id = 'tut-print';
+  f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(f);
+  var doc = f.contentWindow.document;
+  doc.open(); doc.write(html); doc.close();
+  setTimeout(function() { f.contentWindow.focus(); f.contentWindow.print(); }, 300);
+}
+
+// Ganchos no app: registra a aba visitada e não deixa o treino gravar no autosave
+(function() {
+  var navOrig = navigate;
+  navigate = function(page) { var r = navOrig.apply(this, arguments); if (TUT) { TUT.visitou[page] = true; setTimeout(tutChecar, 50); } return r; };
+  var saveOrig = autoSave;
+  autoSave = function() { if (TUT) return; return saveOrig.apply(this, arguments); };
+  var loadOrig = loadSession, novaOrig = showNewSession, salvarOrig = saveSession;
+  loadSession = function() { if (TUT) { alert('Saia do modo treinamento para abrir uma sessão.'); return; } return loadOrig.apply(this, arguments); };
+  showNewSession = function() { if (TUT) { alert('Saia do modo treinamento para criar uma sessão.'); return; } return novaOrig.apply(this, arguments); };
+  saveSession = function() { if (TUT) { alert('O estudo do treinamento não é salvo. Saia do modo treinamento para salvar o seu estudo.'); return; } return salvarOrig.apply(this, arguments); };
+})();
+
+</script>
 </body>
 </html>
