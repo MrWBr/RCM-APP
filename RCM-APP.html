@@ -1824,27 +1824,10 @@ function renderTeamChips() {
 // ESTRUTURA DE ATIVOS (SISTEMAS)
 
 // Gera próximo código de sistema: SIS-001, SIS-002...
-function nextSisCode() {
-  const existentes = [...new Set(S.sistemas.map(s => s.codSis))].filter(Boolean);
-  let max = 0;
-  existentes.forEach(c => {
-    const n = parseInt(c.replace('SIS-', ''));
-    if (n > max) max = n;
-  });
-  return 'SIS-' + String(max + 1).padStart(3, '0');
-}
+function nextSisCode() { return proxCodSis(); }
 
 // Gera próximo código de subsistema dentro de um sistema: SIS-001.01, SIS-001.02...
-function nextSubCode(codSis) {
-  const existentes = S.sistemas.filter(s => s.codSis === codSis).map(s => s.codSub).filter(Boolean);
-  let max = 0;
-  existentes.forEach(c => {
-    const parts = c.split('.');
-    const n = parseInt(parts[parts.length - 1]);
-    if (n > max) max = n;
-  });
-  return codSis + '.' + String(max + 1).padStart(2, '0');
-}
+function nextSubCode(codSis) { return proxCodSub(codSis); }
 // ============================================================
 // FUNÇÕES AUXILIARES DE REFERÊNCIA
 // ============================================================
@@ -2178,10 +2161,7 @@ function executarMoverAtivo(idx) {
 
   if (!novoSub) { alert('Informe o subsistema.'); return; }
 
-  S.sistemas[idx].sistema = novoSis;
-  S.sistemas[idx].sub = novoSub;
-
-  recalcularCodigos();
+  aplicarDestinoAtivo(idx, novoSis, novoSub);
   closeModal('modal-item');
   renderSistemas();
   autoSave();
@@ -2289,7 +2269,8 @@ function abrirNovidades() {
       '<li><b>Diretrizes:</b> Preditiva foi unificada em <b>CBM - Sob Condição</b>. "Revisão / Inspeção" passou a se chamar <b>Inspeção e Reparo</b>. Corretiva saiu da lista: no FMEA virou <b>Sem rotina de manutenção</b> e, no Diagrama Decisional, a decisão de manutenção à quebra virou <b>Quebra Otimizada (RTF)</b>. Arquivos antigos são convertidos ao abrir, e o cálculo de confiabilidade não muda.</li>' +
       '<li><b>Editar componentes</b> direto na árvore da Estrutura de Ativos, com o campo de funções secundárias. Mudar o sistema ou subsistema de um componente atualiza também o FMEA, o histórico e o spare dele.</li>' +
       '<li><b>Copiar</b> componente, subsistema e sistema (na árvore e na tabela) e modo de falha (no FMEA). O app pergunta se copia junto os modos de falha e as decisões do Diagrama Decisional. Histórico de falhas e spare parts não são copiados.</li>' +
-      '<li>Salvar um modo de falha não apaga mais as tarefas que vieram do Diagrama Decisional.</li></ul>' +
+      '<li>Salvar um modo de falha não apaga mais as tarefas que vieram do Diagrama Decisional.</li>' +
+      '<li><b>Códigos da estrutura estáveis:</b> editar ou mover um ativo não renumera mais os outros sistemas e subsistemas, e um subsistema novo não repete o código de um subsistema vazio.</li></ul>' +
       '<h4>Ativos com identidade própria</h4><ul>' +
       '<li>FMEA, histórico, spare, Diagrama Decisional e RBD agora se ligam ao ativo por um <b>código interno</b>, não pelo nome. Dois ativos com o mesmo nome em subsistemas diferentes não misturam mais os dados.</li>' +
       '<li>Renomear um ativo atualiza tudo o que é dele; apagar um ativo leva só os registros dele.</li>' +
@@ -3053,16 +3034,9 @@ function saveEditItem(idx) {
   var f2El = document.getElementById('ed-funcao2');
   if (f2El) S.sistemas[idx].funcao2 = f2El.value.trim();
 
-  S.sistemas[idx].sistema = newSis;
-  S.sistemas[idx].sub = newSub;
   S.sistemas[idx].item = newItem;
   S.sistemas[idx].funcao = newFunc;
-  // Registros do ativo acompanham a mudança de sistema/subsistema
-  [S.fmea, S.historico, S.spare].forEach(function(lst) {
-    (lst || []).forEach(function(r) { if (r && r.ativo_id === aid) { r.sistema = newSis; r.sub = newSub; } });
-  });
-
-  recalcularCodigos();
+  aplicarDestinoAtivo(idx, newSis, newSub);
   closeModal('modal-item');
   renderSistemas();
   autoSave();
@@ -3123,6 +3097,38 @@ function aposCopiar() {
   renderSistemas(); renderFmea();
   try { renderDD(); } catch (e) {}
   autoSave();
+}
+
+// Coloca o ativo no sistema/subsistema de destino SEM renumerar o resto da estrutura.
+// Subsistema existente: usa o código dele. Sistema existente com subsistema novo: próximo
+// código livre desse sistema. Sistema novo: próximo código de sistema livre.
+// FMEA, histórico e spare do ativo acompanham (nome e códigos). Os outros ativos não mudam de código.
+function aplicarDestinoAtivo(idx, sis, sub) {
+  var a = S.sistemas[idx];
+  if (!a) return;
+  if (a.sistema !== sis || a.sub !== sub) {
+    var outros = S.sistemas.filter(function(s, i) { return i !== idx; });
+    var mesmoSub = outros.concat(S._sub_ref || []).filter(function(r) { return r && r.sistema === sis && r.sub === sub && r.codSub; })[0];
+    var codSis, codSub;
+    if (mesmoSub) { codSis = mesmoSub.codSis; codSub = mesmoSub.codSub; }
+    else {
+      var mesmoSis = outros.concat(S._sub_ref || [], S._sistemas_ref || []).filter(function(r) { return r && r.sistema === sis && r.codSis; })[0];
+      codSis = mesmoSis ? mesmoSis.codSis : (a.sistema === sis ? a.codSis : proxCodSis());
+      var ficaVazio = !outros.some(function(s) { return s.sistema === a.sistema && s.sub === a.sub; }) &&
+                      !(S._sub_ref || []).some(function(r) { return r.codSub === a.codSub; });
+      // Único ativo do subsistema, no mesmo sistema: é um renomear, mantém o código
+      codSub = (a.sistema === sis && ficaVazio && a.codSub) ? a.codSub : proxCodSub(codSis);
+    }
+    a.sistema = sis; a.sub = sub; a.codSis = codSis; a.codSub = codSub;
+  }
+  [S.fmea, S.historico, S.spare].forEach(function(lst) {
+    (lst || []).forEach(function(r) {
+      if (!r || r.ativo_id !== a.id) return;
+      r.sistema = a.sistema; r.sub = a.sub;
+      if ('codSis' in r) r.codSis = a.codSis;
+      if ('codSub' in r) r.codSub = a.codSub;
+    });
+  });
 }
 
 function copiarAtivo(idx) {
