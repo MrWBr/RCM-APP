@@ -342,6 +342,13 @@ body.tut-on .tut-btn { display:none !important; }
 .tut-x { background:none; border:1px solid var(--border); color:var(--text3); border-radius:6px; padding:3px 10px; cursor:pointer; font-size:11px; }
 .tut-x:hover { color:var(--red); border-color:var(--red); }
 .tut-xp { padding:0 16px 12px; border-bottom:1px solid var(--border); }
+.tut-aulas { display:flex; gap:5px; margin-bottom:8px; }
+.tut-aula { flex:1; text-align:center; font-size:10.5px; padding:3px 0; border-radius:5px; border:1px solid var(--border); color:var(--text3); }
+.tut-aula.atual { border-color:#b08d3c; color:#e0c072; background:rgba(176,141,60,.1); }
+.tut-aula.feita { color:#34d399; border-color:rgba(52,211,153,.4); }
+.tut-xp-txt .ic { width:11px; height:11px; vertical-align:-1px; }
+.tut-fim-aula { margin-top:10px; font-size:12px; line-height:1.55; color:var(--text2); border:1px solid rgba(176,141,60,.45); background:rgba(176,141,60,.08); border-radius:8px; padding:10px 12px; }
+.tut-fim-aula b { color:#e0c072; }
 .tut-xp-txt { display:flex; justify-content:space-between; font-size:11px; color:var(--text2); margin-bottom:5px; }
 .tut-xp-txt span:last-child { font-family:var(--mono); color:#e0c072; }
 .tut-bar { height:6px; background:rgba(255,255,255,.06); border-radius:3px; overflow:hidden; }
@@ -971,7 +978,7 @@ window.addEventListener('load', function() {
 });
 // Texto dentro de string JS num atributo onclick: escapa para JS e depois para HTML
 function jsAttr(t) { return esc(String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
-var ICONES = {"formatura": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "dash": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "acoes": "<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>", "contexto": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "sistemas": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>", "rbd": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>", "fmea": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "dd": "<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>", "historico": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "confiab": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "spare": "<path d=\"m7.5 4.27 9 5.15\"/><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "conclusao": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "editar": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "excluir": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>", "copiar": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "mover": "<path d=\"m18 8 4 4-4 4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"M2 12h20\"/>", "historia": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "refazer": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "esq": "<path d=\"m15 18-6-6 6-6\"/>", "dir": "<path d=\"m9 18 6-6-6-6\"/>", "abrir": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>"};
+var ICONES = {"relogio": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>", "formatura": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "dash": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "acoes": "<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>", "contexto": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "sistemas": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>", "rbd": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>", "fmea": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "dd": "<line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M18 9a9 9 0 0 1-9 9\"/>", "historico": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "confiab": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "spare": "<path d=\"m7.5 4.27 9 5.15\"/><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>", "conclusao": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "editar": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "excluir": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>", "copiar": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "mover": "<path d=\"m18 8 4 4-4 4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"M2 12h20\"/>", "historia": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "refazer": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "esq": "<path d=\"m15 18-6-6 6-6\"/>", "dir": "<path d=\"m9 18 6-6-6-6\"/>", "abrir": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>"};
 function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] || '') + '</svg>'; }
 // ============================================================
 // IDENTIDADE DOS ATIVOS — registros apontam para o ativo por ID (ativo_id).
@@ -2304,7 +2311,7 @@ function renderAvisosEstrutura(an) {
 // ============================================================
 // NOVIDADES — aparece uma vez por versão ao abrir o app
 // ============================================================
-var NOVIDADES_VERSAO = '2026-12-17';
+var NOVIDADES_VERSAO = '2026-12-17b';
 function abrirNovidades() {
   var ov = document.getElementById('novidades-overlay');
   if (!ov) {
@@ -2317,7 +2324,9 @@ function abrirNovidades() {
       '<p style="color:var(--green)">Seus arquivos .json continuam abrindo normalmente — nada precisa ser feito.</p>' +
       '<h4>Novo: modo treinamento</h4><ul>' +
       '<li>O botão <b>Treinamento</b> (chapéu de formatura, no topo) abre um mini curso interativo: você conduz o estudo RCM de um carro de entrega, capítulo por capítulo, passando por todas as abas, com história, explicação de cada aba, missões, XP e certificado de conclusão em PDF no final.</li>' +
-      '<li>O seu estudo atual fica guardado e volta ao sair do treinamento. Nada do treino é salvo no seu arquivo.</li></ul>' +
+      '<li>O seu estudo atual fica guardado e volta ao sair do treinamento. Nada do treino é salvo no seu arquivo.</li>' +
+      '<li>O treino é dividido em 3 aulas (cerca de 15, 20 e 20 min), com o tempo de treino contado. O progresso fica salvo neste navegador por 30 dias: dá para parar no fim de uma aula e continuar outro dia.</li>' +
+      '<li>Corrigido: o nome dos grupos no Diagrama RBD aparecia como NaN.</li></ul>' +
       '<h4>Atualização de 17/12</h4><ul>' +
       '<li><b>Diretrizes:</b> Preditiva foi unificada em <b>CBM - Sob Condição</b>. "Revisão / Inspeção" passou a se chamar <b>Inspeção e Reparo</b>. Corretiva saiu da lista: no FMEA virou <b>Sem rotina de manutenção</b> e, no Diagrama Decisional, a decisão de manutenção à quebra virou <b>Quebra Otimizada (RTF)</b>. Arquivos antigos são convertidos ao abrir, e o cálculo de confiabilidade não muda.</li>' +
       '<li><b>Editar componentes</b> direto na árvore da Estrutura de Ativos, com o campo de funções secundárias. Mudar o sistema ou subsistema de um componente atualiza também o FMEA, o histórico e o spare dele.</li>' +
@@ -4633,7 +4642,7 @@ function rbdDraw(n, x, y, o, ctx, isRoot) {
     o.push('<g class="rbd-grp" onclick="rbdClick(event,\'' + n.id + '\')"' + (n.nome ? ' ondblclick="rbdAlternar(\'' + n.id + '\',event)"' : '') + '>');
     o.push('<rect x="' + x + '" y="' + y + '" width="' + n._L.w + '" height="' + n._L.h + '" rx="10" class="rbd-frame ' +
       (isPar ? 'par' : 'ser') + (sel ? ' sel' : '') + '"/>');
-    o.push('<text x="' + (x + 10) + '" y="' + (y + 17) + '" class="rbd-glbl ' + (isPar ? 'par' : 'ser') + (n.nome ? ' nomeado' : '') + '">' +  + esc(n._L.lbl) + '</text>');
+    o.push('<text x="' + (x + 10) + '" y="' + (y + 17) + '" class="rbd-glbl ' + (isPar ? 'par' : 'ser') + (n.nome ? ' nomeado' : '') + '">' + esc(n._L.lbl) + '</text>');
     o.push('<title>' + (n.nome ? esc(n.nome) + ' — duplo clique para recolher' : isPar ? 'Clique para selecionar o grupo paralelo' : 'Clique para selecionar a série inteira') + '</title></g>');
   }
   var my = y + n._L.m;
@@ -6202,7 +6211,7 @@ var TUT_CAPS = [
     ] },
   { aba: 'rbd', titulo: 'Capítulo 5 · O diagrama de blocos',
     historia: '<p>Para saber quanto cada falha pesa na van inteira, o Paulo desenha como os componentes dependem uns dos outros. <i>"Olha, a bateria apareceu duas vezes. Assim ela conta em dobro."</i></p>',
-    explica: 'O <b>Diagrama RBD</b> (diagrama de blocos de confiabilidade) mostra o caminho da entrada à saída. Blocos em <b>série</b>: se um falha, o sistema para. Blocos em <b>paralelo</b>: um cobre o outro (ex.: dois pneus estepe). Cada ativo deve aparecer uma vez só.',
+    explica: 'O <b>Diagrama RBD</b> (diagrama de blocos de confiabilidade) mostra o caminho da entrada à saída. Blocos em <b>série</b>: se um falha, o sistema para. Blocos em <b>paralelo</b>: um cobre o outro (ex.: duas bombas, uma de reserva). Cada ativo deve aparecer uma vez só.',
     missoes: [
       { id: 'rbd-bat', txt: 'Remova a <b>Bateria</b> duplicada do grupo Ignição e injeção.', xp: 40, dica: 'Abra o grupo Ignição e injeção, clique no bloco Bateria 60 Ah e use Remover (ou a tecla Delete). Deve sobrar só a bateria do grupo Partida e carga.',
         check: function() { return tutFolhas(tutBateria()) === 1; } },
@@ -6252,28 +6261,100 @@ var TUT_CAPS = [
 function tutMissoes() { var l = []; TUT_CAPS.forEach(function(c, ci) { c.missoes.forEach(function(m) { l.push({ m: m, ci: ci }); }); }); return l; }
 function tutXpTotal() { return tutMissoes().reduce(function(a, x) { return a + x.m.xp; }, 0); }
 
+// ---------- Aulas, tempo e progresso salvo no navegador ----------
+var TUT_CHAVE = 'rcm_treinamento', TUT_VALIDADE_DIAS = 30;
+var TUT_AULAS = [
+  { nome: 'Preparação', caps: [0, 1, 2, 3], min: 15, prox: 'Na Aula 2 você trabalha com os dados: histórico de falhas, diagrama de blocos e FMEA.' },
+  { nome: 'Dados e modelagem', caps: [4, 5, 6], min: 20, prox: 'Na Aula 3 vêm as decisões: diagrama decisional, confiabilidade, peças de reposição e a conclusão do estudo.' },
+  { nome: 'Decisão e fechamento', caps: [7, 8, 9, 10], min: 20, prox: '' }
+];
+function tutAulaDe(ci) { for (var i = 0; i < TUT_AULAS.length; i++) if (TUT_AULAS[i].caps.indexOf(ci) >= 0) return i; return 0; }
+function tutFimDeAula(ci) { var a = TUT_AULAS[tutAulaDe(ci)]; return a.caps[a.caps.length - 1] === ci; }
+function tutFmtTempo(seg) {
+  var m = Math.round((seg || 0) / 60);
+  if (m < 1) return 'menos de 1 min';
+  return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min';
+}
+function tutLerSalvo() {
+  try {
+    var t = JSON.parse(localStorage.getItem(TUT_CHAVE) || 'null');
+    if (!t || !t.S || !t.estado) return null;
+    if (Date.now() - t.salvoEm > TUT_VALIDADE_DIAS * 864e5) { localStorage.removeItem(TUT_CHAVE); return null; }
+    return t;
+  } catch (e) { return null; }
+}
+function tutSalvar() {
+  if (!TUT) return;
+  try {
+    var est = { cap: TUT.cap, feitas: TUT.feitas, quiz: TUT.quiz, xp: TUT.xp, visitou: TUT.visitou, tempo: Math.round(TUT.tempo), inicio: TUT.inicio, concluido: !!TUT.concluido };
+    var corpo = JSON.stringify({ estado: est, S: S });
+    if (corpo === TUT._ultimo) return;
+    localStorage.setItem(TUT_CHAVE, JSON.stringify({ v: 1, salvoEm: Date.now(), estado: est, S: S }));
+    TUT._ultimo = corpo;
+  } catch (e) {}
+}
+
 function tutIniciar() {
   if (TUT) return;
-  if (!confirm('Entrar no modo treinamento?\n\nVocê vai conduzir um estudo RCM de exemplo (um carro de entrega), passando por todas as abas do app.\n\nSeu estudo atual fica guardado e volta quando você sair do treinamento. Nada do treino é salvo no seu arquivo.')) return;
-  TUT = { cap: 0, feitas: {}, quiz: {}, xp: 0, visitou: {}, backup: { S: S, sa: sessionActive, fh: (typeof fileHandle !== 'undefined' ? fileHandle : null) } };
+  var salvo = tutLerSalvo();
+  var aulas = TUT_AULAS.map(function(a, i) {
+    return '<li><b>Aula ' + (i + 1) + ' · ' + esc(a.nome) + '</b> <span style="color:var(--text3)">(cerca de ' + a.min + ' min)</span></li>';
+  }).join('');
+  var h = '<div class="modal-title">' + ic('formatura') + ' Modo treinamento</div>' +
+    '<p style="font-size:13px;line-height:1.6;color:var(--text2)">Você vai conduzir o estudo RCM de um carro de entrega, capítulo por capítulo, passando por todas as abas do app. São 3 aulas, que podem ser feitas em dias diferentes:</p>' +
+    '<ul style="font-size:13px;line-height:1.8;margin:6px 0 12px 18px">' + aulas + '</ul>' +
+    '<p style="font-size:12px;line-height:1.6;color:var(--text3)">O progresso fica salvo neste navegador por ' + TUT_VALIDADE_DIAS + ' dias desde a última atividade. Seu estudo atual fica guardado e volta quando você sair do treinamento; nada do treino vai para o seu arquivo.</p>';
+  if (salvo) {
+    var e = salvo.estado, quando = new Date(salvo.salvoEm).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    h += '<div class="tut-explica" style="margin-top:10px">' +
+      (e.concluido ? '<b>Você já concluiu o treinamento</b> (' + e.xp + ' XP). Continuar abre o último capítulo, onde dá para gerar o certificado de novo.'
+        : '<b>Treino salvo:</b> Aula ' + (tutAulaDe(e.cap) + 1) + ' · ' + esc(TUT_CAPS[e.cap].titulo) + ' · ' + e.xp + ' XP · ' + tutFmtTempo(e.tempo) + ' de treino') +
+      '<br><span style="color:var(--text3)">Salvo em ' + quando + '</span></div>';
+  }
+  h += '<div class="modal-btns"><button class="btn" onclick="closeModal(\'modal-item\')">Cancelar</button>' +
+    (salvo ? '<button class="btn" onclick="tutComecar(false)">Começar do zero</button><button class="btn btn-primary" onclick="tutComecar(true)">Continuar</button>'
+           : '<button class="btn btn-primary" onclick="tutComecar(false)">Começar a Aula 1</button>') + '</div>';
+  document.getElementById('modal-item-content').innerHTML = h;
+  document.getElementById('modal-item').classList.add('open');
+}
+
+function tutComecar(continuar) {
+  if (TUT) return;
+  var salvo = continuar ? tutLerSalvo() : null;
+  if (!continuar && tutLerSalvo() && !confirm('Começar do zero apaga o treino salvo neste navegador. Continuar?')) return;
+  closeModal('modal-item');
+  TUT = { cap: 0, feitas: {}, quiz: {}, xp: 0, visitou: {}, tempo: 0, inicio: Date.now(), concluido: false,
+          backup: { S: S, sa: sessionActive, fh: (typeof fileHandle !== 'undefined' ? fileHandle : null) } };
   try { fileHandle = null; } catch (e) {}
-  var demo = clone(TUT_DEMO);
-  demo.acoes = tutMissoes().map(function(x, i) {
-    return { id: 'TUT' + i, resp: 'Você', acao: TUT_CAPS[x.ci].titulo.split(' · ')[1] + ': ' + x.m.txt.replace(/<[^>]+>/g, ''), status: 'Não iniciado', dt: hojeISO(), dias: 1 + x.ci, _tut: x.m.id };
-  });
-  S = demo;
+  if (salvo) {
+    var e = salvo.estado;
+    ['cap', 'feitas', 'quiz', 'xp', 'visitou', 'tempo', 'inicio', 'concluido'].forEach(function(k) { if (e[k] !== undefined) TUT[k] = e[k]; });
+    if (!(TUT.cap >= 0 && TUT.cap < TUT_CAPS.length)) TUT.cap = 0;
+    S = salvo.S;
+  } else {
+    try { localStorage.removeItem(TUT_CHAVE); } catch (e2) {}
+    var demo = clone(TUT_DEMO);
+    demo.acoes = tutMissoes().map(function(x, i) {
+      return { id: 'TUT' + i, resp: 'Você', acao: TUT_CAPS[x.ci].titulo.split(' · ')[1] + ': ' + x.m.txt.replace(/<[^>]+>/g, ''), status: 'Não iniciado', dt: hojeISO(), dias: 1 + x.ci, _tut: x.m.id };
+    });
+    S = demo;
+  }
+  TUT._tick = Date.now();
   sessionActive = true;
   document.body.classList.add('tut-on');
   bootApp();
   tutMontarPainel();
   tutRender();
-  irPara('dash');
+  irPara(salvo ? TUT_CAPS[TUT.cap].aba : 'dash');
+  if (salvo) tutToast('Bem-vindo de volta: Aula ' + (tutAulaDe(TUT.cap) + 1) + ' · ' + TUT_AULAS[tutAulaDe(TUT.cap)].nome);
+  tutSalvar();
   TUT.timer = setInterval(tutChecar, 700);
 }
 
 function tutSair(semPerguntar) {
   if (!TUT) return;
-  if (!semPerguntar && !confirm('Sair do treinamento? O progresso do treino é perdido e o seu estudo volta para a tela.')) return;
+  if (!semPerguntar && !confirm('Sair do treinamento?\n\nSeu progresso fica salvo neste navegador por ' + TUT_VALIDADE_DIAS + ' dias. Para continuar, clique em Treinamento.\n\nO seu estudo volta para a tela.')) return;
+  tutSalvar();
   clearInterval(TUT.timer);
   var b = TUT.backup;
   TUT = null;
@@ -6288,6 +6369,12 @@ function tutSair(semPerguntar) {
 
 function tutChecar() {
   if (!TUT) return;
+  // tempo de treino: conta só com a aba visível (pausas longas não contam)
+  var agora = Date.now(), dt = (agora - (TUT._tick || agora)) / 1000;
+  TUT._tick = agora;
+  if (document.visibilityState === 'visible' && dt > 0 && dt < 5) TUT.tempo += dt;
+  var tEl = document.getElementById('tut-tempo');
+  if (tEl) tEl.textContent = tutFmtTempo(TUT.tempo);
   var mudou = false;
   tutMissoes().forEach(function(x) {
     var m = x.m;
@@ -6297,6 +6384,7 @@ function tutChecar() {
     if (ok) { tutConcluir(m); mudou = true; }
   });
   if (mudou) tutRender();
+  tutSalvar();
 }
 
 function tutConcluir(m) {
@@ -6321,7 +6409,12 @@ function tutResponder(mid, op) {
 
 function tutAvancar() {
   if (!tutCapCompleto(TUT.cap)) return;
-  if (TUT.cap < TUT_CAPS.length - 1) { TUT.cap++; tutRender(); irPara(TUT_CAPS[TUT.cap].aba); document.getElementById('tut-corpo').scrollTop = 0; }
+  if (TUT.cap < TUT_CAPS.length - 1) {
+    var aulaAntes = tutAulaDe(TUT.cap);
+    TUT.cap++; tutRender(); irPara(TUT_CAPS[TUT.cap].aba); document.getElementById('tut-corpo').scrollTop = 0;
+    if (tutAulaDe(TUT.cap) !== aulaAntes) tutToast('Aula ' + (tutAulaDe(TUT.cap) + 1) + ' · ' + TUT_AULAS[tutAulaDe(TUT.cap)].nome);
+    tutSalvar();
+  }
   else tutEpilogo();
 }
 function tutVoltar() { if (TUT.cap > 0) { TUT.cap--; tutRender(); irPara(TUT_CAPS[TUT.cap].aba); } }
@@ -6331,7 +6424,9 @@ function tutMontarPainel() {
   p.id = 'tut-painel';
   p.innerHTML = '<div class="tut-topo"><div class="tut-modo">' + ic('formatura') + ' Modo treinamento</div>' +
     '<button class="tut-x" onclick="tutSair()" title="Sair do treinamento">Sair</button></div>' +
-    '<div class="tut-xp"><div class="tut-xp-txt"><span id="tut-nivel"></span><span id="tut-xp-num"></span></div><div class="tut-bar"><div id="tut-bar-fill"></div></div></div>' +
+    '<div class="tut-xp"><div id="tut-aulas" class="tut-aulas"></div>' +
+    '<div class="tut-xp-txt"><span id="tut-nivel"></span><span id="tut-xp-num"></span></div><div class="tut-bar"><div id="tut-bar-fill"></div></div>' +
+    '<div class="tut-xp-txt" style="margin:6px 0 0"><span id="tut-aula-txt"></span><span>' + ic('relogio') + ' <span id="tut-tempo"></span></span></div></div>' +
     '<div id="tut-corpo" class="tut-corpo"></div>' +
     '<div class="tut-rodape"><button class="btn btn-sm" id="tut-voltar" onclick="tutVoltar()">' + ic('esq') + ' Anterior</button>' +
     '<span id="tut-pag"></span><button class="btn btn-sm btn-primary" id="tut-avancar" onclick="tutAvancar()">Próximo ' + ic('dir') + '</button></div>';
@@ -6344,6 +6439,14 @@ function tutRender() {
   document.getElementById('tut-nivel').textContent = tutNivel(TUT.xp);
   document.getElementById('tut-xp-num').textContent = TUT.xp + ' / ' + total + ' XP';
   document.getElementById('tut-bar-fill').style.width = Math.round(100 * TUT.xp / total) + '%';
+  var ai = tutAulaDe(TUT.cap);
+  document.getElementById('tut-aulas').innerHTML = TUT_AULAS.map(function(a, i) {
+    var feita = a.caps.every(function(ci) { return tutCapCompleto(ci); });
+    return '<span class="tut-aula' + (i === ai ? ' atual' : '') + (feita ? ' feita' : '') + '" title="Aula ' + (i + 1) + ' · ' + escA(a.nome) + ' (cerca de ' + a.min + ' min)">' +
+      (feita ? '✓ ' : '') + 'Aula ' + (i + 1) + '</span>';
+  }).join('');
+  document.getElementById('tut-aula-txt').textContent = TUT_AULAS[ai].nome + ' · cerca de ' + TUT_AULAS[ai].min + ' min';
+  document.getElementById('tut-tempo').textContent = tutFmtTempo(TUT.tempo);
   var h = '<div class="tut-cap">' + esc(c.titulo) + '</div>' +
     '<div class="tut-hist">' + c.historia + '</div>' +
     '<div class="tut-explica"><div class="tut-rot">Nesta aba</div>' + c.explica +
@@ -6364,7 +6467,13 @@ function tutRender() {
     h += '</div>';
   });
   var completo = tutCapCompleto(TUT.cap);
-  if (completo) h += '<div class="tut-pronto">Capítulo concluído. ' + (TUT.cap < TUT_CAPS.length - 1 ? 'Clique em Próximo para seguir a história.' : 'Clique em Próximo para receber o seu certificado.') + '</div>';
+  if (completo) {
+    if (TUT.cap === TUT_CAPS.length - 1) h += '<div class="tut-pronto">Capítulo concluído. Clique em Certificado para receber o seu.</div>';
+    else if (tutFimDeAula(TUT.cap)) {
+      var an = tutAulaDe(TUT.cap);
+      h += '<div class="tut-fim-aula"><b>Fim da Aula ' + (an + 1) + ' · ' + esc(TUT_AULAS[an].nome) + '</b><br>Bom ponto de parada: o seu progresso fica salvo neste navegador. ' + TUT_AULAS[an].prox + '<br>Quando quiser, clique em Próximo para começar a Aula ' + (an + 2) + '.</div>';
+    } else h += '<div class="tut-pronto">Capítulo concluído. Clique em Próximo para seguir a história.</div>';
+  }
   document.getElementById('tut-corpo').innerHTML = h;
   document.getElementById('tut-pag').textContent = (TUT.cap + 1) + ' / ' + TUT_CAPS.length;
   document.getElementById('tut-voltar').disabled = TUT.cap === 0;
@@ -6383,10 +6492,11 @@ function tutToast(txt, ruim) {
 }
 
 function tutEpilogo() {
+  TUT.concluido = true; tutSalvar();
   var h = '<div class="modal-title">' + ic('formatura') + ' Estudo concluído</div>' +
     '<div class="tut-hist"><p>Três meses depois, a Lia manda uma mensagem: <i>"A VAN-07 não parou mais por bateria. O teste de carga pegou duas baterias fracas antes de elas deixarem o João na mão."</i></p>' +
     '<p>Você conduziu um estudo RCM completo: contexto, árvore de ativos, histórico, RBD, FMEA, diagrama decisional, confiabilidade, peças de reposição e conclusão. No estudo real, o caminho é o mesmo.</p></div>' +
-    '<div class="tut-final"><b>' + TUT.xp + ' XP</b> · ' + esc(tutNivel(TUT.xp)) + '</div>' +
+    '<div class="tut-final"><b>' + TUT.xp + ' XP</b> · ' + esc(tutNivel(TUT.xp)) + ' · 3 aulas · ' + tutFmtTempo(TUT.tempo) + ' de treino</div>' +
     '<div class="form-group" style="margin-top:12px"><label>Seu nome para o certificado</label><input id="tut-nome" placeholder="Nome completo"></div>' +
     '<div class="modal-btns"><button class="btn" onclick="closeModal(\'modal-item\')">Fechar</button>' +
     '<button class="btn" onclick="tutSair(true)">Sair do treinamento</button>' +
@@ -6418,7 +6528,7 @@ function tutCertificado() {
     '<div class="sub">Treinamento interativo de Manutenção Centrada em Confiabilidade</div>' +
     '<div class="nome">' + esc(nome) + '</div>' +
     '<div class="txt">concluiu o treinamento interativo do RCM-APP, conduzindo um estudo RCM completo do veículo de exemplo VAN-07: contexto operacional, árvore de ativos, histórico de falhas, diagrama de blocos (RBD), FMEA, diagrama decisional, análise de confiabilidade, peças de reposição e conclusão do estudo.<br>' +
-    'Pontuação: <b>' + TUT.xp + ' XP</b> · Nível: <b>' + esc(tutNivel(TUT.xp)) + '</b></div>' +
+    'Pontuação: <b>' + TUT.xp + ' XP</b> · Nível: <b>' + esc(tutNivel(TUT.xp)) + '</b> · Carga: 3 aulas, ' + tutFmtTempo(TUT.tempo) + ' de treino</div>' +
     '<div class="rodape"><div style="text-align:left">Emitido em ' + esc(data) + '<br>Código ' + cod + '</div>' +
     '<div class="selo">RCM<br>' + d.getFullYear() + '</div>' +
     '<div style="text-align:right;max-width:90mm">Certificado de conclusão de treinamento.<br>Não constitui certificação profissional.</div></div>' +
